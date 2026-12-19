@@ -2,9 +2,9 @@
 
 Questa pagina descrive prove da eseguire. Le soglie sono obiettivi iniziali. Non sono ancora disponibili misure su iPhone.
 
-## 1. Prova di usabilità della demo
+## 1. Prove del PoC su iPhone
 
-Aprire [agenda.html](prototipo/agenda.html) in locale. Ricaricando la pagina si ripristinano gli esempi.
+Prima di programmare, seguire i passaggi sulle [bozze statiche](interfaccia.md) e indicare per ciascuno quale dato cambia. Ripetere poi le prove sulle viste SwiftUI con dati in memoria. Controllare che la freccia resti raggiungibile con la tastiera aperta.
 
 | Prova | Passi | Esito atteso |
 | --- | --- | --- |
@@ -13,7 +13,12 @@ Aprire [agenda.html](prototipo/agenda.html) in locale. Ricaricando la pagina si 
 | Validazione | Aprire Corso, impostare fine alle 14 e salvare | Errore leggibile, scheda ancora aperta |
 | Spostamento | Cambiare giorno al 3, fine alle 16 e salvare | Una riga il 3, nessuna il 2 |
 | Eliminazione | Annullare la prima conferma, poi ripetere e confermare | Prima la riga resta, poi scompare |
-| Dal testo alla scheda | Usare il suggerimento in Scrivi, inviare, aprire la ricevuta e cambiare titolo | Titolo aggiornato anche nel calendario |
+
+Le prove seguenti richiedono anche l’interprete locale.
+
+| Prova | Passi | Esito atteso |
+| --- | --- | --- |
+| Dal testo alla scheda | Inviare “Domani palestra dalle 18 alle 19”, aprire la ricevuta e cambiare titolo | Titolo aggiornato anche nel calendario |
 | Dalla scheda al testo | Creare un evento manuale di 45 minuti, poi inviare “Sposta l’ultimo evento a domani alle 15” | Stesso evento domani dalle 15 alle 15:45 |
 | Caso non riconosciuto | Inviare “Un giorno andiamo al mare” | Nessuna scrittura, possibilità di completare a mano |
 

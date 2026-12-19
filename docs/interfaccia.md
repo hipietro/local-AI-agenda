@@ -1,43 +1,31 @@
-# Schermate e interazioni
+# PoC · Flusso su iPhone
 
-[Apri il prototipo locale](prototipo/agenda.html) · [Requisiti](requisiti.md)
+Tre bozze statiche in bianco e nero, ciascuna in formato verticale 393 × 852. Dimensioni e posizioni servono a ragionare sulla raggiungibilità dei comandi. Tipografia, icone e stile dell’MVP restano da scegliere.
 
-## 01 · Scrivi
+## 1. Scrivi
 
-La prima riga ospita **‹ Calendario** e la data. Al centro c’è un campo ampio con il pulsante di invio raggiungibile con il pollice. Sotto il campo, il riepilogo della giornata apre direttamente la scheda di ciascun evento. Quando compare la tastiera ha precedenza il campo. La freccia deve restare raggiungibile.
+<img src="schermi/scrivi.svg" width="320" alt="Schermata iniziale con freccia Calendario in alto, frase in corso, invio e spazio riservato alla tastiera.">
 
-Dopo il salvataggio il campo si svuota e compare una ricevuta con titolo, giorno e intervallo. Toccandola si apre la scheda. Se il comando è incompleto, il campo conserva il testo. Un’azione secondaria passa alla compilazione a mano senza obbligare l’utente a riscrivere il titolo.
+Al primo avvio della vista il cursore è nel campo. La frase disegnata è un esempio di bozza. **‹ Calendario** apre il calendario in un tocco senza inviare il testo. Con la tastiera aperta devono rimanere raggiungibili la freccia e Invio.
 
-## 02 · Calendario
+**Da provare** — È utile vedere il prossimo impegno mentre si scrive o distrae? La prima bozza lascia libero lo spazio tra campo e tastiera.
 
-La freccia è sempre visibile, anche al primo avvio. In SwiftUI proponiamo il calendario come radice della navigazione e Scrivi come schermata inizialmente aperta sopra la radice. Il gesto indietro e la freccia hanno così lo stesso effetto. Dal calendario si torna con **Scrivi** senza creare una catena di viste duplicate.
+## 2. Calendario
 
-- **Barra superiore** — Oggi, ritorno a Scrivi e creazione con +.
-- **Mese** — Settimane da lunedì a domenica. Le frecce cambiano mese. Un segno sotto al numero indica la presenza di eventi. Il contorno identifica oggi e il fondo pieno distingue il giorno selezionato.
-- **Giorno** — Lista in ordine di inizio con orario, titolo ed eventuale luogo. Toccando la riga si modifica l’evento. Nessuna operazione essenziale richiede uno swipe.
-- **Giorno vuoto** — Testo “Nessun impegno” e azione Aggiungi evento. La selezione resta visibile.
+<img src="schermi/calendario.svg" width="320" alt="Calendario di dicembre 2026 con il 14 selezionato, due eventi, pulsante più e ritorno a Scrivi.">
 
-All’apertura si torna all’ultima data selezionata nella sessione, inizialmente oggi. Dopo un salvataggio la selezione segue l’evento anche quando cambia mese. Il riepilogo in Scrivi continua a riferirsi a oggi.
+Si parte da oggi. Le frecce accanto al mese cambiano mese. Si seleziona un giorno per leggerne gli eventi in ordine di inizio. **+** apre la scheda con quel giorno già impostato. Una riga apre l’evento esistente. **Scrivi** ripristina la bozza. Una giornata vuota mantiene il pulsante + disponibile.
 
-## 03 · Scheda evento
+**Da provare** — La griglia mensile lascia abbastanza spazio alla lista? Con testo ingrandito provare anche l’elenco dei giorni. Per VoiceOver il 14 deve essere annunciato come “Lunedì 14 dicembre, selezionato, due eventi”.
 
-La stessa scheda serve per aggiungere e modificare. In alto Annulla e Salva, poi titolo, giorno, inizio, fine e luogo facoltativo. La versione nativa deve supportare una fine nel giorno successivo. La demo limita l’intervallo a una sola giornata. Il calendario di destinazione va indicato prima del salvataggio nell’app nativa.
+## 3. Evento
 
-**Elimina evento** appare solo in modifica, separato da Salva. La conferma riporta titolo, data e ora. Annullando la conferma si resta nella scheda, annullando la scheda si torna al punto di ingresso. Le modifiche non salvate non alterano la lista.
+<img src="schermi/evento.svg" width="320" alt="Modifica della lezione di Tecnologie web del 14 dicembre con titolo, giorno, orari, Salva, Annulla ed Elimina.">
 
-## Passaggi da verificare
+La stessa scheda serve per creare e modificare. **Annulla** scarta la modifica. **Salva** aggiorna la lista e porta al giorno dell’evento. Se l’ora finale precede quella iniziale nella stessa data, la scheda resta aperta e spiega l’errore.
 
-| Partenza | Azione | Destinazione |
-| --- | --- | --- |
-| Scrivi con una frase a metà | ‹ Calendario → Scrivi | Stessa frase nel campo |
-| Scrivi | Invio → ricevuta | Scheda dell’evento appena creato |
-| Calendario | Giorno → + → Salva | Giorno dell’evento salvato |
-| Calendario | Riga → nuova data → Salva | Nuovo giorno, nessuna copia sul precedente |
-| Scheda | Elimina → Annulla | Stessa scheda con dati intatti |
-| Scheda | Elimina → conferma | Schermata di provenienza aggiornata |
+**Elimina evento** appare solo per un evento esistente. Prima della rimozione si confermano titolo, giorno e orario. Annullando la conferma si resta nella scheda con i dati intatti.
 
-## Accessibilità e adattamento
+## Verifica su dispositivo
 
-Nell’app nativa i controlli principali avranno aree attive di almeno 44 × 44 pt. Con Dynamic Type grande si passa dalla griglia a un elenco di giorni se i numeri non entrano. VoiceOver deve leggere ad esempio “Lunedì 14 dicembre, selezionato, due eventi”. I pulsanti con icone hanno un nome esplicito. Un errore descrive come risolverlo vicino al campo e viene annunciato. Durata, stato e disponibilità restano comprensibili senza colore.
-
-Verificare su schermo piccolo, con tastiera aperta, in modalità scura, con testo ingrandito e con Riduci movimento. La demo HTML illustra la disposizione e i percorsi principali. Non simula tastiera iOS, autorizzazioni, conflitti, dati esterni e memoria tra riavvii.
+Controllare le aree di tocco, la leggibilità con testo ingrandito e l’ordine di lettura con VoiceOver. Provare il flusso su iPhone 15 e sullo schermo più piccolo supportato. Nessuna azione essenziale deve richiedere un gesto nascosto. Le [prove funzionali](verifica.md) si eseguiranno sull’implementazione nativa.

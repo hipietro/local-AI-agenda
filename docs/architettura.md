@@ -1,6 +1,6 @@
 # Architettura proposta
 
-Decisioni preliminari per l’app iOS. Nessuna libreria AI è stata selezionata. Il [prototipo](prototipo/agenda.html) serve a verificare la navigazione prima di costruire le viste SwiftUI.
+Decisioni preliminari per l’app iOS. Nessuna libreria AI è stata selezionata. Le [bozze per iPhone](interfaccia.md) descrivono il percorso utente. Per la prima prova di navigazione bastano dati in memoria. Le sezioni seguenti riguardano le integrazioni successive.
 
 ## Un solo percorso di scrittura
 

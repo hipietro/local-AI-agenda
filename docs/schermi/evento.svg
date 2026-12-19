@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img">
+<title>Modifica evento · Tecnologie web</title>
+<rect x="1" y="1" width="391" height="850" fill="white" stroke="black" stroke-width="2"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="20" y="77" text-anchor="start" font-size="17" font-weight="400" fill="black">Annulla</text>
+<text x="196" y="77" text-anchor="middle" font-size="18" font-weight="700" fill="black">Evento</text>
+<text x="373" y="77" text-anchor="end" font-size="17" font-weight="700" fill="black">Salva</text>
+<path d="M20 99H373" stroke="black"/>
+<text x="20" y="148" text-anchor="start" font-size="16" font-weight="700" fill="black">Titolo</text>
+<rect x="20" y="162" width="353" height="53" stroke="black" fill="white"/>
+<text x="34" y="195" text-anchor="start" font-size="18" font-weight="400" fill="black">Tecnologie web</text>
+<text x="20" y="259" text-anchor="start" font-size="16" font-weight="700" fill="black">Giorno</text>
+<rect x="20" y="273" width="353" height="53" stroke="black" fill="white"/>
+<text x="34" y="306" text-anchor="start" font-size="18" font-weight="400" fill="black">Lunedì 14 dicembre 2026</text>
+<text x="20" y="370" text-anchor="start" font-size="16" font-weight="700" fill="black">Inizio</text>
+<rect x="20" y="384" width="353" height="53" stroke="black" fill="white"/>
+<text x="34" y="417" text-anchor="start" font-size="18" font-weight="400" fill="black">09:00</text>
+<text x="20" y="481" text-anchor="start" font-size="16" font-weight="700" fill="black">Fine</text>
+<rect x="20" y="495" width="353" height="53" stroke="black" fill="white"/>
+<text x="34" y="528" text-anchor="start" font-size="18" font-weight="400" fill="black">11:00</text>
+<rect x="20" y="675" width="353" height="52" stroke="black" fill="white"/>
+<text x="196" y="707" text-anchor="middle" font-size="17" font-weight="400" fill="black">Elimina evento</text>
+</g>
+</svg>

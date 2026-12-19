@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852" viewBox="0 0 393 852" role="img">
+<title>Scrivi · bozza con tastiera aperta</title>
+<rect x="1" y="1" width="391" height="850" fill="white" stroke="black" stroke-width="2"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="20" y="77" text-anchor="start" font-size="18" font-weight="400" fill="black">‹  Calendario</text>
+<path d="M20 99H373" stroke="black"/>
+<text x="20" y="158" text-anchor="start" font-size="28" font-weight="700" fill="black">Scrivi</text>
+<rect x="20" y="186" width="353" height="153" stroke="black" fill="white"/>
+<text x="35" y="222" text-anchor="start" font-size="20" font-weight="400" fill="black">Domani alle 10</text>
+<path d="M173 202v25" stroke="black" stroke-width="2"/>
+<rect x="265" y="278" width="94" height="46" stroke="black" fill="black"/>
+<text x="312" y="307" text-anchor="middle" font-size="17" font-weight="700" fill="white">Invia</text>
+<rect x="1" y="526" width="391" height="325" stroke="black" fill="white"/>
+<text x="196" y="693" text-anchor="middle" font-size="16" font-weight="400" fill="black">Spazio per la tastiera iOS</text>
+</g>
+</svg>

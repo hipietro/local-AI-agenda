@@ -1,6 +1,6 @@
-# Requisiti della prima versione
+# Requisiti e obiettivi di prodotto
 
-**Bozza 0.1 · iPhone · Italiano**
+**Bozza 0.2 · iPhone · Italiano**
 
 L’utente deve poter registrare un impegno prima di dimenticarlo. Se ha già in mente una frase, può inviarla subito. Se vuole guardare la settimana prima di scegliere un orario, può usare il calendario senza scrivere un comando. Nessuna delle due modalità richiede di scegliere una preferenza iniziale.
 
@@ -8,9 +8,13 @@ L’utente deve poter registrare un impegno prima di dimenticarlo. Se ha già in
 
 - **Richiesti** — Schermata iniziale con campo di testo, freccia verso il calendario, gestione manuale completa e interpretazione locale. Obiettivo di compatibilità con gli iPhone da 6 GB di RAM in su, incluso iPhone 15 base.
 - **Proposti per la prima versione** — Eventi singoli con orario, calendario mensile con lista giornaliera, un solo calendario di destinazione predefinito e interfaccia in italiano. Preferenza iniziale per iOS 17 o successivo, da verificare sui dispositivi obiettivo.
-- **Da decidere** — Durata predefinita degli eventi senza fine esplicita, trattamento delle attività senza orario e scelta del calendario di destinazione quando ce ne sono più di uno. La demo usa un’ora e un solo calendario fittizio.
+- **Da decidere** — Durata predefinita degli eventi senza fine esplicita, trattamento delle attività senza orario e scelta del calendario di destinazione quando ce ne sono più di uno.
 
 Per questa fase “attività” indica un evento con data, inizio e fine. Promemoria spuntabili, ricorrenze modificabili, pianificazione automatica, inviti, widget e dettatura sono estensioni successive. Gli eventi ricorrenti già presenti si possono consultare. La modifica di una serie richiederà prima una scelta esplicita dell’ambito.
+
+## Ordine di verifica
+
+Il PoC parte dalle interazioni in bianco e nero su iPhone. Prima si verifica R02 con una bozza di testo, poi R03–R06 con dati in memoria. R01, R07–R13 descrivono il comportamento da valutare progressivamente con EventKit e il modello locale. Nessuna scelta di identità visiva per l’MVP è approvata.
 
 ## Criteri di accettazione
 
