@@ -1,0 +1,63 @@
+# Architettura proposta
+
+Decisioni preliminari per l’app iOS. Nessuna libreria AI è stata selezionata. Il [prototipo](prototipo/agenda.html) serve a verificare la navigazione prima di costruire le viste SwiftUI.
+
+## Un solo percorso di scrittura
+
+```mermaid
+flowchart TD
+    A["Testo"] --> B["Regole e modello locale"]
+    B --> C["Comando strutturato"]
+    D["Scheda manuale"] --> C
+    C --> E{"Dati validi e completi?"}
+    E -->|No| F["Correzione o chiarimento"]
+    F --> C
+    E -->|Sì| G["Verifica permessi, evento e conflitti"]
+    G -->|Dubbio| F
+    G -->|Autorizzato| H["EventKit"]
+    H --> I["Aggiorna viste e riferimento locale"]
+```
+
+| Componente | Responsabilità | Verifica isolata |
+| --- | --- | --- |
+| Viste SwiftUI | Bozza, data selezionata, scheda e stato di salvataggio | Navigazione con archivio di prova e modello assente |
+| Interprete locale | Estrazione di operazione, riferimento e campi espressi | Confronto con comandi attesi in italiano |
+| Servizio agenda | Risoluzione date, durata, campi mancanti, permessi, conflitti, conferma delle eliminazioni | Orologio e fuso orario controllabili |
+| Adattatore EventKit | Ricerca per intervallo o identificatore, salvataggio e rimozione | Calendario dedicato sul dispositivo |
+| Contesto locale | Riferimento all’ultimo elemento creato e preferenze | Riapertura, identificatore scaduto, eliminazione esterna |
+
+La gestione manuale non deve importare né inizializzare il motore linguistico. Le operazioni di inferenza si eseguono fuori dal thread dell’interfaccia. Se l’utente abbandona il prompt prima che il modello risponda, si annulla la richiesta e si scartano risultati tardivi.
+
+## Esempio di modifica
+
+L’utente crea a mano “Lezione” dalle 10 alle 11:30, chiude l’app e poi scrive «Sposta l’ultimo evento a venerdì alle 15». L’interprete può proporre:
+
+```json
+{
+  "action": "update",
+  "target": "last_created",
+  "changes": { "dayExpression": "venerdì", "startTime": "15:00" }
+}
+```
+
+1. Il servizio recupera l’identificatore registrato dopo l’ultima creazione riuscita. L’ordine di creazione è distinto dall’ordine cronologico degli impegni.
+2. Rilegge l’evento da EventKit. Se manca o l’identificatore è cambiato, chiede quale evento usare. Non seleziona automaticamente un omonimo o l’evento precedente.
+3. Risolve la data con calendario, ora locale e fuso del dispositivo. Se oggi è venerdì e l’ora proposta è passata, chiede quale venerdì. Verifica gli orari impossibili o doppi nel cambio di ora legale.
+4. Applica solo i campi richiesti. Se la durata è ancora 90 minuti, la nuova fine è 16:30. Mantiene luogo, note e avvisi. Esclude l’evento stesso dal controllo delle sovrapposizioni.
+5. Verifica che il calendario sia modificabile e i dati non siano cambiati durante la conferma. Salva l’evento esistente. Solo dopo il successo aggiorna il riferimento e ricarica le date interessate.
+
+Lo stesso servizio riceve la nuova data scelta dal selettore manuale. Uno schema JSON valido riduce gli errori sintattici, ma il comando deve ancora superare tutte le verifiche di dominio.
+
+## Dati e autorizzazioni
+
+- EventKit è la fonte degli eventi. Con iOS 17+ il flusso completo richiede `NSCalendarsFullAccessUsageDescription` e `requestFullAccessToEvents()`. La sola scrittura impedisce di rileggere anche gli eventi creati dall’app. Chiedere il consenso quando serve e spiegare la ragione.
+- Controllare `allowsContentModifications` e le restrizioni del singolo evento. Al ritorno in primo piano e dopo `EKEventStoreChanged` rileggere i dati visibili preservando le bozze. Un identificatore può cambiare se si cambia calendario.
+- Salvare localmente solo riferimento, data dell’operazione e preferenze necessarie. Valutare SwiftData se occorre uno storico. Niente trascrizioni o descrizioni degli eventi nei log ordinari. L’eliminazione dell’ultimo evento invalida il riferimento.
+- L’interpretazione del testo avviene sul telefono. La sincronizzazione degli eventi dipende dall’account calendario scelto dall’utente. Il primo test usa un calendario dedicato e dati fittizi.
+- Tenere separata l’autorizzazione ai Promemoria fino all’introduzione delle attività spuntabili.
+
+## Riferimenti tecnici
+
+- Apple — [Accesso all’archivio](https://developer.apple.com/documentation/eventkit/accessing-the-event-store), [calendari scrivibili](https://developer.apple.com/documentation/eventkit/ekcalendar/allowscontentmodifications), [identificatori degli eventi](https://developer.apple.com/documentation/eventkit/ekevent/eventidentifier) e [salvataggio](https://developer.apple.com/documentation/eventkit/ekeventstore/save%28_%3Aspan%3Acommit%3A%29).
+- Apple — [Memoria disponibile al processo](https://developer.apple.com/documentation/os/os_proc_available_memory).
+- llama.cpp — [Integrazione Apple](https://github.com/ggml-org/llama.cpp/blob/master/docs/xcframework.md) e [generazione vincolata](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md).
