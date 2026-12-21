@@ -1,0 +1,546 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02850089312146CEB1A2526B /* AgendaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */; };
+		1CFBB0853675C6FB7FFA0BF6 /* EventEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC5B991A43167CCA466985F /* EventEditor.swift */; };
+		44A03886DD71590B4DE7C050 /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3E2558EBA68B8E89AE310D /* CalendarScreen.swift */; };
+		5A2039B398227955044EA784 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B65476894E3A3341EC1A7456 /* Foundation.framework */; };
+		5B55EA0EBBF883E70B751A38 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B2B0B496084EDFD6A88CD24F /* Assets.xcassets */; };
+		5E3A6BBDB5C77865FDA855F8 /* ItalianInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */; };
+		67BDF3EB5DA2E7CFAF0622B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B65476894E3A3341EC1A7456 /* Foundation.framework */; };
+		70BE598E951B52ED8FD8BD95 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E3FD52161C5ABDA90771E2 /* Shared.swift */; };
+		7B1107E52AAADFD3AA2A8528 /* AgendaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426D58915DA5CFA9E6EADCCB /* AgendaService.swift */; };
+		B36D9FF120C9DCF322840E97 /* WriteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */; };
+		BCB58120914B3AB4AD18C944 /* AgendaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED6CA2BEA655549138D3AA1 /* AgendaModel.swift */; };
+		C729716A82DD9BCA1DE438DE /* AgendaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A27AC5840B997A351FD99C1 /* AgendaApp.swift */; };
+		D76481EED587DEBFB3DC3552 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0627EE4BB8623E74483D5F42 /* Event.swift */; };
+		E4D7DD478B843A3C846F828B /* EventKitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB42E37468A393092C7BDC92 /* EventKitStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA86F11A24FEFD6964062289 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D880FA2AED6525EA5691057 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C9FD20B545B42941BDC0827F;
+			remoteInfo = Agenda;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0627EE4BB8623E74483D5F42 /* Event.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
+		0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaTests.swift; sourceTree = "<group>"; };
+		0C56E2AFC7B729E949869BCA /* Agenda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Agenda.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1CC5B991A43167CCA466985F /* EventEditor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventEditor.swift; sourceTree = "<group>"; };
+		426D58915DA5CFA9E6EADCCB /* AgendaService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaService.swift; sourceTree = "<group>"; };
+		59E2EE79391EA56B44DD6F23 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
+		5A27AC5840B997A351FD99C1 /* AgendaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaApp.swift; sourceTree = "<group>"; };
+		9F3E2558EBA68B8E89AE310D /* CalendarScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
+		A9E3FD52161C5ABDA90771E2 /* Shared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		AED6CA2BEA655549138D3AA1 /* AgendaModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaModel.swift; sourceTree = "<group>"; };
+		B2B0B496084EDFD6A88CD24F /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B42BAD527C526863A4771596 /* AgendaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgendaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B65476894E3A3341EC1A7456 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ItalianInterpreter.swift; sourceTree = "<group>"; };
+		EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WriteScreen.swift; sourceTree = "<group>"; };
+		FB42E37468A393092C7BDC92 /* EventKitStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventKitStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E7C296F3859FAD500286ED91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A2039B398227955044EA784 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F16CE1178E4B197FE68E648F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67BDF3EB5DA2E7CFAF0622B6 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		155C9F64B9A93902C678D0A8 /* Agenda */ = {
+			isa = PBXGroup;
+			children = (
+				5A27AC5840B997A351FD99C1 /* AgendaApp.swift */,
+				FB42E37468A393092C7BDC92 /* EventKitStore.swift */,
+				994581E4036A6E89D3125FF7 /* Core */,
+				552F379CE14B3C9ED582426C /* Views */,
+				B2B0B496084EDFD6A88CD24F /* Assets.xcassets */,
+			);
+			name = Agenda;
+			path = Agenda;
+			sourceTree = "<group>";
+		};
+		2B25C6B051A9336908B3A40F /* AgendaTests */ = {
+			isa = PBXGroup;
+			children = (
+				0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */,
+			);
+			name = AgendaTests;
+			path = AgendaTests;
+			sourceTree = "<group>";
+		};
+		2BD7B73958183F914B130CB4 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				B65476894E3A3341EC1A7456 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		4413C79F24E6D26432D9F1ED /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				2BD7B73958183F914B130CB4 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		552F379CE14B3C9ED582426C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				9F3E2558EBA68B8E89AE310D /* CalendarScreen.swift */,
+				1CC5B991A43167CCA466985F /* EventEditor.swift */,
+				A9E3FD52161C5ABDA90771E2 /* Shared.swift */,
+				EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		81F4CF4655E7939CDEBC7D96 = {
+			isa = PBXGroup;
+			children = (
+				F15396BE0E0562D909F00B02 /* Products */,
+				4413C79F24E6D26432D9F1ED /* Frameworks */,
+				155C9F64B9A93902C678D0A8 /* Agenda */,
+				2B25C6B051A9336908B3A40F /* AgendaTests */,
+				59E2EE79391EA56B44DD6F23 /* README.md */,
+			);
+			sourceTree = "<group>";
+		};
+		994581E4036A6E89D3125FF7 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AED6CA2BEA655549138D3AA1 /* AgendaModel.swift */,
+				426D58915DA5CFA9E6EADCCB /* AgendaService.swift */,
+				0627EE4BB8623E74483D5F42 /* Event.swift */,
+				C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		F15396BE0E0562D909F00B02 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0C56E2AFC7B729E949869BCA /* Agenda.app */,
+				B42BAD527C526863A4771596 /* AgendaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B423A267396C2FE13289E65D /* AgendaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1AA973A4A058A7982811A46 /* Build configuration list for PBXNativeTarget "AgendaTests" */;
+			buildPhases = (
+				79F3F017AD84589E3BAD509B /* Sources */,
+				F16CE1178E4B197FE68E648F /* Frameworks */,
+				F35845417F43C46F27818326 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7DB2D033528CAADBB69763AA /* PBXTargetDependency */,
+			);
+			name = AgendaTests;
+			productName = AgendaTests;
+			productReference = B42BAD527C526863A4771596 /* AgendaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C9FD20B545B42941BDC0827F /* Agenda */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B16C5D384F193AD5717E0CA8 /* Build configuration list for PBXNativeTarget "Agenda" */;
+			buildPhases = (
+				F8D38F72A9EDB9B4C2ABA3CB /* Sources */,
+				E7C296F3859FAD500286ED91 /* Frameworks */,
+				8D43B4EB53CB102F7C3C748B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Agenda;
+			productName = Agenda;
+			productReference = 0C56E2AFC7B729E949869BCA /* Agenda.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7D880FA2AED6525EA5691057 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					B423A267396C2FE13289E65D = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = C9FD20B545B42941BDC0827F;
+					};
+					C9FD20B545B42941BDC0827F = {
+						CreatedOnToolsVersion = 27.3;
+					};
+				};
+			};
+			buildConfigurationList = A279B96DBF2D2AB11014E470 /* Build configuration list for PBXProject "Agenda" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = it;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				it,
+				Base,
+			);
+			mainGroup = 81F4CF4655E7939CDEBC7D96;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F15396BE0E0562D909F00B02 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C9FD20B545B42941BDC0827F /* Agenda */,
+				B423A267396C2FE13289E65D /* AgendaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8D43B4EB53CB102F7C3C748B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B55EA0EBBF883E70B751A38 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F35845417F43C46F27818326 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		79F3F017AD84589E3BAD509B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				02850089312146CEB1A2526B /* AgendaTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8D38F72A9EDB9B4C2ABA3CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C729716A82DD9BCA1DE438DE /* AgendaApp.swift in Sources */,
+				E4D7DD478B843A3C846F828B /* EventKitStore.swift in Sources */,
+				BCB58120914B3AB4AD18C944 /* AgendaModel.swift in Sources */,
+				7B1107E52AAADFD3AA2A8528 /* AgendaService.swift in Sources */,
+				D76481EED587DEBFB3DC3552 /* Event.swift in Sources */,
+				5E3A6BBDB5C77865FDA855F8 /* ItalianInterpreter.swift in Sources */,
+				44A03886DD71590B4DE7C050 /* CalendarScreen.swift in Sources */,
+				1CFBB0853675C6FB7FFA0BF6 /* EventEditor.swift in Sources */,
+				70BE598E951B52ED8FD8BD95 /* Shared.swift in Sources */,
+				B36D9FF120C9DCF322840E97 /* WriteScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7DB2D033528CAADBB69763AA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Agenda;
+			target = C9FD20B545B42941BDC0827F /* Agenda */;
+			targetProxy = AA86F11A24FEFD6964062289 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		124B762E423BE9DC4BC9F38A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.hipietro.AgendaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agenda.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Agenda";
+			};
+			name = Debug;
+		};
+		2E0FD6BC610BDB2A1CBEBDC7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_EXPLICIT_MODULES = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		67C78991F731C273B91D4896 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.hipietro.AgendaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Agenda.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Agenda";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		967799BAB47CF6F4FF354FAF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Agenda;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Agenda legge gli impegni per mostrarti le sovrapposizioni e salva, modifica o elimina gli eventi che scegli. I nuovi eventi vanno nel calendario predefinito.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.hipietro.Agenda;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AD39688A3121B48E2C232DBC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Agenda;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "Agenda legge gli impegni per mostrarti le sovrapposizioni e salva, modifica o elimina gli eventi che scegli. I nuovi eventi vanno nel calendario predefinito.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = it.hipietro.Agenda;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C794E0E452D39D8B96F779EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_EXPLICIT_MODULES = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A279B96DBF2D2AB11014E470 /* Build configuration list for PBXProject "Agenda" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E0FD6BC610BDB2A1CBEBDC7 /* Debug */,
+				C794E0E452D39D8B96F779EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B16C5D384F193AD5717E0CA8 /* Build configuration list for PBXNativeTarget "Agenda" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				967799BAB47CF6F4FF354FAF /* Release */,
+				AD39688A3121B48E2C232DBC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1AA973A4A058A7982811A46 /* Build configuration list for PBXNativeTarget "AgendaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67C78991F731C273B91D4896 /* Release */,
+				124B762E423BE9DC4BC9F38A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7D880FA2AED6525EA5691057 /* Project object */;
+}
