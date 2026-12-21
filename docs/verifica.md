@@ -1,10 +1,16 @@
 # Piano di verifica
 
-Questa pagina descrive prove da eseguire. Le soglie sono obiettivi iniziali. Non sono ancora disponibili misure su iPhone.
+Le soglie sono obiettivi iniziali. Non sono ancora disponibili misure su un iPhone fisico.
+
+## Stato della versione 0.1.0
+
+Per ripetere le verifiche automatiche sul Mac, esegui `swift test` nella radice del progetto. I 14 test usano un archivio in memoria e un orologio di prova con fuso Europe/Rome. Coprono la conservazione della bozza, l’annullamento, la selezione del giorno, il doppio invio, le modifiche, la richiesta di conferma della cancellazione, i conflitti, l’accesso revocato, i riferimenti scaduti e l’ora legale. Il test di riapertura ricrea il servizio sullo stesso archivio di prova.
+
+Per provare le viste usa lo schema **Agenda Demo** da Xcode. Con lo schema **Agenda**, su un calendario di test, verifica separatamente il consenso di iOS, la sincronizzazione con Calendario Apple, il riferimento dopo la chiusura del processo e la modifica esterna. Non concedere permessi al simulatore per le sole prove in memoria.
 
 ## 1. Prove del PoC su iPhone
 
-Prima di programmare, seguire i passaggi sulle [bozze statiche](interfaccia.md) e indicare per ciascuno quale dato cambia. Ripetere poi le prove sulle viste SwiftUI con dati in memoria. Controllare che la freccia resti raggiungibile con la tastiera aperta.
+Confrontare le [bozze statiche](interfaccia.md) con le viste SwiftUI usando dati in memoria. Controllare che la freccia resti raggiungibile con la tastiera aperta.
 
 | Prova | Passi | Esito atteso |
 | --- | --- | --- |
