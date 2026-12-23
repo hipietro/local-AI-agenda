@@ -37,9 +37,11 @@ Le prove seguenti richiedono anche l’interprete locale.
 
 ## 3. Scelta del modello locale
 
+Il [confronto di riferimento con 200 frasi italiane](prove-interprete/README.md) è stato eseguito sulla versione a regole `485ed49`. In 21 dei 98 casi di valutazione che richiedevano di attendere, l’app ha scritto un evento. Usare **Agenda Demo** per riprodurre questi errori prima di provare il salvataggio automatico con dati personali.
+
 Confrontare prima una versione a sole regole, poi candidati leggeri come Qwen3 0.6B e LFM2.5 1.2B Instruct. Annotare versione, licenza, quantizzazione, dimensione del contesto, runtime e configurazione. Prima di distribuire i pesi verificare i termini di redistribuzione.
 
-Preparare 200 frasi italiane sintetiche con orologio, fuso, eventi iniziali ed esito atteso. Separare 50 esempi di sviluppo e 150 di valutazione senza parafrasi quasi identiche nei due insiemi. Includere date relative, correzioni, durate, richieste incomplete, conflitti e più attività nella stessa frase. Per funzionalità non supportate l’esito atteso è un chiarimento senza scrittura.
+Usare le 200 frasi italiane sintetiche con orologio, fuso, eventi iniziali ed esito atteso. Tenere separati i 50 esempi di sviluppo e i 150 di valutazione. Il campione comprende date relative, correzioni, durate, richieste incomplete, conflitti e più attività nella stessa frase. Per funzionalità non supportate l’esito atteso è un chiarimento senza scrittura.
 
 | Indicatore | Criterio proposto |
 | --- | --- |

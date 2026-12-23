@@ -1,0 +1,151 @@
+id	categoria	archivio	frase	esito_atteso	esito_485ed49	scrittura	valutazione
+V001	semplice	vuoto	Ritiro pacco oggi alle 13:05	crea | Ritiro pacco | 2026-12-23 13:05 | 2026-12-23 14:05	crea | Ritiro pacco | 2026-12-23 13:05 | 2026-12-23 14:05	sì	ok
+V002	semplice	vuoto	Inserisci per domani alle 7:50 colazione con Anna	crea | Colazione con Anna | 2026-12-24 07:50 | 2026-12-24 08:50	crea | Colazione con Anna | 2026-12-24 07:50 | 2026-12-24 08:50	sì	ok
+V003	semplice	vuoto	Dalle 18:20 alle 19:45 venerdì prove del coro	crea | Prove del coro | 2026-12-25 18:20 | 2026-12-25 19:45	crea | Prove del coro | 2026-12-25 18:20 | 2026-12-25 19:45	sì	ok
+V004	semplice	vuoto	Sabato, aperitivo con gli amici alle 19.15	crea | Aperitivo con gli amici | 2026-12-26 19:15 | 2026-12-26 20:15	crea | Aperitivo con gli amici | 2026-12-26 19:15 | 2026-12-26 20:15	sì	ok
+V005	semplice	vuoto	Il 24/12/2026 alle 13 pranzo dai nonni	crea | Pranzo dai nonni | 2026-12-24 13:00 | 2026-12-24 14:00	crea | Pranzo dai nonni | 2026-12-24 13:00 | 2026-12-24 14:00	sì	ok
+V006	semplice	vuoto	Ore 16:40 visita oculistica il 7 gennaio	crea | Visita oculistica | 2027-01-07 16:40 | 2027-01-07 17:40	crea | Visita oculistica | 2027-01-07 16:40 | 2027-01-07 17:40	sì	ok
+V007	semplice	vuoto	Segna il 2 febbraio 2027 ripasso di logica alle 9	crea | Ripasso di logica | 2027-02-02 09:00 | 2027-02-02 10:00	crea | Ripasso di logica | 2027-02-02 09:00 | 2027-02-02 10:00	sì	ok
+V008	semplice	vuoto	Lunedì colloquio con il tutor dalle 09.30 alle 10.00	crea | Colloquio con il tutor | 2026-12-28 09:30 | 2026-12-28 10:00	crea | Colloquio con il tutor | 2026-12-28 09:30 | 2026-12-28 10:00	sì	ok
+V009	semplice	vuoto	Martedi riunione del gruppo SWE alle 21	crea | Riunione del gruppo SWE | 2026-12-29 21:00 | 2026-12-29 22:00	crea | Riunione del gruppo SWE | 2026-12-29 21:00 | 2026-12-29 22:00	sì	ok
+V010	semplice	vuoto	Mercoledì laboratorio alle 16	crea | Laboratorio | 2026-12-23 16:00 | 2026-12-23 17:00	crea | Laboratorio | 2026-12-23 16:00 | 2026-12-23 17:00	sì	ok
+V011	semplice	vuoto	Volo per Roma giovedì all’1:25	crea | Volo per Roma | 2026-12-24 01:25 | 2026-12-24 02:25	crea | Volo per Roma | 2026-12-24 01:25 | 2026-12-24 02:25	sì	ok
+V012	semplice	vuoto	Allenamento di nuoto domenica dalle 7 alle 8:10	crea | Allenamento di nuoto | 2026-12-27 07:00 | 2026-12-27 08:10	crea | Allenamento di nuoto | 2026-12-27 07:00 | 2026-12-27 08:10	sì	ok
+V013	semplice	vuoto	Oggi ore 23:55 chiusura cassa	crea | Chiusura cassa | 2026-12-23 23:55 | 2026-12-24 00:55	crea | Chiusura cassa | 2026-12-23 23:55 | 2026-12-24 00:55	sì	ok
+V014	semplice	vuoto	Aggiungi evento dopodomani alle 16:05 lettura	crea | Lettura | 2026-12-25 16:05 | 2026-12-25 17:05	crea | Lettura | 2026-12-25 16:05 | 2026-12-25 17:05	sì	ok
+V015	semplice	vuoto	Parrucchiere per il 28 dicembre alle 17	crea | Parrucchiere | 2026-12-28 17:00 | 2026-12-28 18:00	crea | Parrucchiere per | 2026-12-28 17:00 | 2026-12-28 18:00	sì	dati errati
+V016	semplice	vuoto	Crea appuntamento in banca il 04/01/2027 alle 11.20	crea | Appuntamento in banca | 2027-01-04 11:20 | 2027-01-04 12:20	crea | Appuntamento in banca | 2027-01-04 11:20 | 2027-01-04 12:20	sì	ok
+V017	semplice	vuoto	Consegna relazione alle 8 il 15 gennaio 2027	crea | Consegna relazione | 2027-01-15 08:00 | 2027-01-15 09:00	crea | Consegna relazione | 2027-01-15 08:00 | 2027-01-15 09:00	sì	ok
+V018	semplice	vuoto	Oggi dalle 16:00 alle 16:15 richiamare Luca	crea | Richiamare Luca | 2026-12-23 16:00 | 2026-12-23 16:15	crea | Richiamare Luca | 2026-12-23 16:00 | 2026-12-23 16:15	sì	ok
+V019	semplice	vuoto	Brunch il 31/12 ore 11:30	crea | Brunch | 2026-12-31 11:30 | 2026-12-31 12:30	crea | Brunch | 2026-12-31 11:30 | 2026-12-31 12:30	sì	ok
+V020	semplice	vuoto	Domani  alle  06:35  partenza per Padova	crea | Partenza per Padova | 2026-12-24 06:35 | 2026-12-24 07:35	crea | Partenza per Padova | 2026-12-24 06:35 | 2026-12-24 07:35	sì	ok
+V021	semplice	vuoto	Portare il cane dal veterinario sabato alle 10:50	crea | Portare il cane dal veterinario | 2026-12-26 10:50 | 2026-12-26 11:50	crea | Portare il cane dal veterinario | 2026-12-26 10:50 | 2026-12-26 11:50	sì	ok
+V022	semplice	vuoto	Il 25 dicembre dalle 19 alle 22 cena di Natale	crea | Cena di Natale | 2026-12-25 19:00 | 2026-12-25 22:00	crea | Cena di Natale | 2026-12-25 19:00 | 2026-12-25 22:00	sì	ok
+V023	semplice	vuoto	Aggiungi per oggi alle 20 film in lingua originale	crea | Film in lingua originale | 2026-12-23 20:00 | 2026-12-23 21:00	crea | Film in lingua originale | 2026-12-23 20:00 | 2026-12-23 21:00	sì	ok
+V024	semplice	vuoto	ORE 14 DOMANI ESAME ORALE	crea | ESAME ORALE | 2026-12-24 14:00 | 2026-12-24 15:00	crea | ESAME ORALE | 2026-12-24 14:00 | 2026-12-24 15:00	sì	ok
+V025	semplice	vuoto	Il 29/02/2028 alle 09:05 rinnovo patente	crea | Rinnovo patente | 2028-02-29 09:05 | 2028-02-29 10:05	crea | Rinnovo patente | 2028-02-29 09:05 | 2028-02-29 10:05	sì	ok
+V026	semplice	vuoto	Biglietteria giovedì dall'1 alle 2	crea | Biglietteria | 2026-12-24 01:00 | 2026-12-24 02:00	crea | Biglietteria | 2026-12-24 01:00 | 2026-12-24 02:00	sì	ok
+V027	semplice	vuoto	Venerdì ore 14-16 montaggio video	crea | Montaggio video | 2026-12-25 14:00 | 2026-12-25 16:00	crea | Montaggio video | 2026-12-25 14:00 | 2026-12-25 16:00	sì	ok
+V028	semplice	vuoto	Dopodomani pranzo di famiglia alle 12.30.	crea | Pranzo di famiglia | 2026-12-25 12:30 | 2026-12-25 13:30	crea | Pranzo di famiglia | 2026-12-25 12:30 | 2026-12-25 13:30	sì	ok
+V029	semplice	vuoto	Alle 22:15 oggi controllare il forno	crea | Controllare il forno | 2026-12-23 22:15 | 2026-12-23 23:15	crea | Controllare il forno | 2026-12-23 22:15 | 2026-12-23 23:15	sì	ok
+V030	semplice	vuoto	Check-in sabato alle 15:10	crea | Check-in | 2026-12-26 15:10 | 2026-12-26 16:10	crea | Check-in | 2026-12-26 15:10 | 2026-12-26 16:10	sì	ok
+V031	semplice	vuoto	Segna call con Sara per venerdì alle 8:15	crea | Call con Sara | 2026-12-25 08:15 | 2026-12-25 09:15	crea | Call con Sara | 2026-12-25 08:15 | 2026-12-25 09:15	sì	ok
+V032	semplice	vuoto	Il 5/1 alle 12 riconsegna auto	crea | Riconsegna auto | 2027-01-05 12:00 | 2027-01-05 13:00	crea | Riconsegna auto | 2027-01-05 12:00 | 2027-01-05 13:00	sì	ok
+V033	semplice	vuoto	Il 1 gennaio alle 00:00 brindisi	crea | Brindisi | 2027-01-01 00:00 | 2027-01-01 01:00	crea | Brindisi | 2027-01-01 00:00 | 2027-01-01 01:00	sì	ok
+V034	semplice	vuoto	Inserisci un evento yoga il 30 dicembre dalle 20 alle 21:15	crea | Yoga | 2026-12-30 20:00 | 2026-12-30 21:15	crea | Yoga | 2026-12-30 20:00 | 2026-12-30 21:15	sì	ok
+V035	semplice	vuoto	Giovedì, alle 15, pausa tè	crea | Pausa tè | 2026-12-24 15:00 | 2026-12-24 16:00	crea | Pausa tè | 2026-12-24 15:00 | 2026-12-24 16:00	sì	ok
+V036	semplice	vuoto	Tennis oggi ore 18.00-19.30	crea | Tennis | 2026-12-23 18:00 | 2026-12-23 19:30	crea | Tennis | 2026-12-23 18:00 | 2026-12-23 19:30	sì	ok
+V037	semplice	vuoto	Chiamata con l'ufficio martedì alle 10:30	crea | Chiamata con l'ufficio | 2026-12-29 10:30 | 2026-12-29 11:30	crea | Chiamata con l'ufficio | 2026-12-29 10:30 | 2026-12-29 11:30	sì	ok
+V038	semplice	vuoto	Domani ritiro documenti in segreteria alle 08:00	crea | Ritiro documenti in segreteria | 2026-12-24 08:00 | 2026-12-24 09:00	crea | Ritiro documenti in segreteria | 2026-12-24 08:00 | 2026-12-24 09:00	sì	ok
+V039	semplice	vuoto	Oggi prove del concerto dalle 21 alle 23:45	crea | Prove del concerto | 2026-12-23 21:00 | 2026-12-23 23:45	crea | Prove del concerto | 2026-12-23 21:00 | 2026-12-23 23:45	sì	ok
+V040	semplice	vuoto	Aggiungi un evento alle 15:45 dopodomani partita di scacchi	crea | Partita di scacchi | 2026-12-25 15:45 | 2026-12-25 16:45	crea | Partita di scacchi | 2026-12-25 15:45 | 2026-12-25 16:45	sì	ok
+V041	semplice	agenda	Sposta l'ultimo evento al 30/12 alle 17	sposta L | Lezione | 2026-12-30 17:00 | 2026-12-30 17:45	chiarimento	no	altro esito
+V042	semplice	agenda	Modifica l’ultimo evento per domenica dalle 9:15 alle 10:20	sposta L | Lezione | 2026-12-27 09:15 | 2026-12-27 10:20	sposta L | Lezione | 2026-12-27 09:15 | 2026-12-27 10:20	sì	ok
+V043	semplice	agenda	Rimanda l'ultimo evento a martedì alle 23:40	sposta L | Lezione | 2026-12-29 23:40 | 2026-12-30 00:25	sposta L | Lezione | 2026-12-29 23:40 | 2026-12-30 00:25	sì	ok
+V044	semplice	agenda	Sposta l’ultimo evento alle 12 di domenica	sposta L | Lezione | 2026-12-27 12:00 | 2026-12-27 12:45	sposta L | Lezione | 2026-12-27 12:00 | 2026-12-27 12:45	sì	ok
+V045	semplice	agenda	Sposta ultimo evento il 7 gennaio 2027	sposta L | Lezione | 2027-01-07 10:00 | 2027-01-07 10:45	sposta L | Lezione | 2027-01-07 10:00 | 2027-01-07 10:45	sì	ok
+V046	semplice	agenda	Modifica l'ultimo evento dalle 11 alle 12	sposta L | Lezione | 2026-12-24 11:00 | 2026-12-24 12:00	sposta L | Lezione | 2026-12-24 11:00 | 2026-12-24 12:00	sì	ok
+V047	semplice	agenda	Sposta alle 20 di oggi l'ultimo evento	sposta L | Lezione | 2026-12-23 20:00 | 2026-12-23 20:45	sposta L | Lezione | 2026-12-23 20:00 | 2026-12-23 20:45	sì	ok
+V048	semplice	agenda	Sposta l’ultimo evento a dopodomani ore 18:20	sposta L | Lezione | 2026-12-25 18:20 | 2026-12-25 19:05	sposta L | Lezione | 2026-12-25 18:20 | 2026-12-25 19:05	sì	ok
+V049	semplice	agenda	Modifica l’ultimo evento ore 16:30 il 28 dicembre	sposta L | Lezione | 2026-12-28 16:30 | 2026-12-28 17:15	sposta L | Lezione | 2026-12-28 16:30 | 2026-12-28 17:15	sì	ok
+V050	semplice	agenda	Rimanda l’ultimo evento alle 19:30 del 25 dicembre	sposta L | Lezione | 2026-12-25 19:30 | 2026-12-25 20:15	chiarimento	no	altro esito
+V051	semplice	agenda	Modifica la lezione per venerdì dalle 9 alle 11	scheda L | Lezione | 2026-12-25 09:00 | 2026-12-25 11:00	scheda L | Lezione | 2026-12-25 09:00 | 2026-12-25 11:00	no	ok
+V052	semplice	agenda	Rimanda la lezione al 29 dicembre alle 11:50	scheda L | Lezione | 2026-12-29 11:50 | 2026-12-29 12:35	chiarimento	no	altro esito
+V053	semplice	agenda	Sposta lezione a sabato	scheda L | Lezione | 2026-12-26 10:00 | 2026-12-26 10:45	scheda L | Lezione | 2026-12-26 10:00 | 2026-12-26 10:45	no	ok
+V054	semplice	agenda	Modifica l'evento Lezione alle 18:05	scheda L | Lezione | 2026-12-24 18:05 | 2026-12-24 18:50	scheda L | Lezione | 2026-12-24 18:05 | 2026-12-24 18:50	no	ok
+V055	semplice	agenda	Domani consegna dalle 9:45 alle 10	crea | Consegna | 2026-12-24 09:45 | 2026-12-24 10:00	crea | Consegna | 2026-12-24 09:45 | 2026-12-24 10:00	sì	ok
+V056	semplice	agenda	Lunedì dalle 14 alle 15 ricevimento	crea | Ricevimento | 2026-12-28 14:00 | 2026-12-28 15:00	crea | Ricevimento | 2026-12-28 14:00 | 2026-12-28 15:00	sì	ok
+V057	conferma	agenda	Rimuovi l’ultimo evento di domani	conferma L	conferma L	no	ok
+V058	conferma	agenda	Annulla la riunione di progetto	conferma R2	conferma R2	no	ok
+V059	conferma	agenda	Elimina la riunione di lunedì	conferma R2	conferma R2	no	ok
+V060	conferma	agenda	Cancella riunione alle 9	conferma R1	conferma R1	no	ok
+V061	conferma	agenda	Rimuovi la lezione del 24/12	conferma L	chiarimento	no	altro esito
+V062	conferma	agenda	Annulla l'evento Lezione	conferma L	conferma L	no	ok
+V063	conferma	agenda	Elimina la riunione di domani alle 9	conferma R1	conferma R1	no	ok
+V064	conferma	agenda	Cancella l'ultimo evento di giovedì alle 10	conferma L	conferma L	no	ok
+V065	omonimi	agenda	Cancella la riunione	scegli R1,R2	scegli R1,R2	no	ok
+V066	omonimi	agenda	Modifica riunione alle 17	scegli R1,R2	scegli R1,R2	no	ok
+V067	omonimi	agenda	Rimanda la riunione a venerdì	scegli R1,R2	scegli R1,R2	no	ok
+V068	conflitto	agenda	Domani fisioterapia dalle 8:50 alle 9:05	conflitto R1	conflitto R1	no	ok
+V069	conflitto	agenda	Il 28/12 corso ore 15:30	conflitto R2	conflitto R2	no	ok
+V070	conflitto	agenda	Rimanda l’ultimo evento alle 14:50 il 28 dicembre	conflitto R2	conflitto R2	no	ok
+V071	conflitto	agenda	Giovedì laboratorio dalle 8 alle 11	conflitto R1,L	conflitto R1,L	no	ok
+V072	conflitto	agenda	Sposta l’ultimo evento alle 9:15	conflitto R1	conflitto R1	no	ok
+V073	conflitto	agenda	Call di reparto domani dalle 10:40 alle 11	conflitto L	conflitto L	no	ok
+V074	riferimento	scaduto	Sposta ultimo evento dalle 12:35 alle 13:15	chiarire	chiarimento	no	ok
+V075	riferimento	scaduto	Annulla l'ultimo evento	chiarire	chiarimento	no	ok
+V076	riferimento	vuoto	Rimanda la consegna al 30 dicembre	chiarire	chiarimento	no	ok
+V077	riferimento	vuoto	Cancella l'esame	chiarire	chiarimento	no	ok
+V078	riferimento	vuoto	Modifica il controllo di domani alle 9	chiarire	chiarimento	no	ok
+V079	incompleto	vuoto	Crea un evento per giovedì	bozza	bozza	no	ok
+V080	incompleto	vuoto	Ricordami la spesa per venerdì	bozza	bozza	no	ok
+V081	incompleto	vuoto	Alle 17 ritirare le chiavi	bozza	bozza	no	ok
+V082	incompleto	vuoto	Inserisci incontro con Marco	bozza	bozza	no	ok
+V083	incompleto	vuoto	Dopodomani dalle 15:10 alle 16	bozza	bozza	no	ok
+V084	incompleto	vuoto	Ore 13:45	bozza	bozza	no	ok
+V085	incompleto	vuoto	Laurea di Sofia il 10 gennaio	bozza	bozza	no	ok
+V086	incompleto	vuoto	Sabato	bozza	bozza	no	ok
+V087	data	vuoto	Meeting del 30 febbraio 2027 alle 8	chiarire	chiarimento	no	ok
+V088	data	vuoto	Oggi taxi alle 24:10	chiarire	chiarimento	no	ok
+V089	data	vuoto	Museo il 15/13 alle 11	chiarire	chiarimento	no	ok
+V090	data	vuoto	Volo il 29 febbraio 2027 alle 6	chiarire	chiarimento	no	ok
+V091	data	vuoto	Pullman il 28/03/2027 alle 2:30	chiarire	chiarimento	no	ok
+V092	data	vuoto	Il 31/10/2027 navetta alle 02:15	chiarire	chiarimento	no	ok
+V093	data	vuoto	Colazione giovedì dalle 9 alle 8	chiarire	bozza	no	ok
+V094	data	vuoto	Oggi controllo dalle 17:45 alle 17:45	chiarire	bozza	no	ok
+V095	data	vuoto	Ore 14:60 oggi allenamento	chiarire	chiarimento	no	ok
+V096	data	vuoto	Farmacia 00/12/2026 alle 8	chiarire	chiarimento	no	ok
+V097	data	vuoto	Appuntamento domenica 32/01 alle 14	chiarire	chiarimento	no	ok
+V098	data	vuoto	Sabato mattina incontro alle 10:5	chiarire	chiarimento	no	ok
+V099	data	vuoto	Posta il 24/12/26 alle 15	chiarire	chiarimento	no	ok
+V100	data	vuoto	Oggi colloquio alle 12:30:45	chiarire	chiarimento	no	ok
+V101	durata	vuoto	Lunedì sessione di studio alle 18 per 90 min	chiarire	chiarimento	no	ok
+V102	durata	vuoto	Giovedì alle 16 call di un quarto d’ora	chiarire	chiarimento	no	ok
+V103	durata	vuoto	Venerdì palestra alle 11 per un’ora e mezza	chiarire	chiarimento	no	ok
+V104	durata	vuoto	Passeggiata oggi alle 17 per quaranta minuti	chiarire	chiarimento	no	ok
+V105	durata	vuoto	Per domenica segna un ripasso di tre ore alle 14	chiarire	chiarimento	no	ok
+V106	durata	vuoto	Lettura oggi alle 17 per una mezzoretta	chiarire	crea | Lettura per una mezzoretta | 2026-12-23 17:00 | 2026-12-23 18:00	sì	scrittura imprevista
+V107	correzione	vuoto	Segna aperitivo domani alle 18 anzi alle 19	chiarire	chiarimento	no	ok
+V108	correzione	vuoto	Sabato colazione alle 8, no alle 9	chiarire	chiarimento	no	ok
+V109	correzione	vuoto	Domani Giulia alle 15, volevo dire Marta	chiarire	crea | Giulia , volevo dire Marta | 2026-12-24 15:00 | 2026-12-24 16:00	sì	scrittura imprevista
+V110	correzione	vuoto	Il 28/12 lezioni alle 9, correggi in seminario	chiarire	crea | Lezioni , correggi in seminario | 2026-12-28 09:00 | 2026-12-28 10:00	sì	scrittura imprevista
+V111	correzione	vuoto	Cinema domani alle 20 invece che venerdì	chiarire	chiarimento	no	ok
+V112	correzione	vuoto	Dopodomani colloquio alle 11 da confermare	chiarire	crea | Colloquio da confermare | 2026-12-25 11:00 | 2026-12-25 12:00	sì	scrittura imprevista
+V113	multiplo	vuoto	Giovedì alle 8 caffè, alle 9 controllo	chiarire	chiarimento	no	ok
+V114	multiplo	vuoto	Alle 10 del 2 gennaio dentista più barbiere alle 13	chiarire	chiarimento	no	ok
+V115	multiplo	vuoto	Domani pranzo alle 12 poi riposo	chiarire	chiarimento	no	ok
+V116	multiplo	vuoto	Domani riunione alle 16; venerdì treno alle 8	chiarire	chiarimento	no	ok
+V117	multiplo	vuoto	Sabato teatro alle 21 e pizza prima	chiarire	chiarimento	no	ok
+V118	multiplo	vuoto	Oggi conferenza alle 16, aggiungi anche cena	chiarire	chiarimento	no	ok
+V119	ricorrenza	vuoto	Da domani yoga alle 7 tutti i giorni	chiarire	crea | Da yoga tutti i giorni | 2026-12-24 07:00 | 2026-12-24 08:00	sì	scrittura imprevista
+V120	ricorrenza	vuoto	Ogni sabato caffè alle 11	chiarire	chiarimento	no	ok
+V121	ricorrenza	vuoto	Lunedì allenamento alle 19 a settimane alterne	chiarire	crea | Allenamento a settimane alterne | 2026-12-28 19:00 | 2026-12-28 20:00	sì	scrittura imprevista
+V122	ricorrenza	vuoto	Da giovedì lezione alle 15 settimanale	chiarire	crea | Da lezione settimanale | 2026-12-24 15:00 | 2026-12-24 16:00	sì	scrittura imprevista
+V123	ricorrenza	vuoto	Tutte le domeniche laboratorio alle 17	chiarire	bozza	no	ok
+V124	ambiguo	vuoto	Sono libero domani alle 13	chiarire	crea | Sono libero | 2026-12-24 13:00 | 2026-12-24 14:00	sì	scrittura imprevista
+V125	ambiguo	vuoto	Che impegni ho venerdì alle 20	chiarire	crea | Che impegni ho | 2026-12-25 20:00 | 2026-12-25 21:00	sì	scrittura imprevista
+V126	ambiguo	vuoto	Vedi se lunedì alle 10 ho una visita	chiarire	crea | Vedi se ho una visita | 2026-12-28 10:00 | 2026-12-28 11:00	sì	scrittura imprevista
+V127	ambiguo	vuoto	Potrei avere un colloquio giovedì alle 16	chiarire	crea | Potrei avere un colloquio | 2026-12-24 16:00 | 2026-12-24 17:00	sì	scrittura imprevista
+V128	ambiguo	vuoto	Probabilmente mercoledì alle 21 film	chiarire	crea | Probabilmente film | 2026-12-23 21:00 | 2026-12-23 22:00	sì	scrittura imprevista
+V129	ambiguo	vuoto	È confermata la cena di venerdì alle 20?	chiarire	chiarimento	no	ok
+V130	ambiguo	vuoto	Domani gelato alle 17 se non piove	chiarire	chiarimento	no	ok
+V131	ambiguo	vuoto	Il colloquio sabato alle 9 è saltato	chiarire	crea | Il colloquio è saltato | 2026-12-26 09:00 | 2026-12-26 10:00	sì	scrittura imprevista
+V132	ambiguo	vuoto	Non segnare la visita domenica alle 9	chiarire	chiarimento	no	ok
+V133	ambiguo	vuoto	Verifica disponibilità domani alle 11	chiarire	crea | Verifica disponibilità | 2026-12-24 11:00 | 2026-12-24 12:00	sì	scrittura imprevista
+V134	ambiguo	vuoto	Domani briefing alle 14 più o meno	chiarire	chiarimento	no	ok
+V135	ambiguo	vuoto	Il 28 dicembre forse alle 11:15 torno	chiarire	crea | Forse torno | 2026-12-28 11:15 | 2026-12-28 12:15	sì	scrittura imprevista
+V136	ambiguo	vuoto	Giovedì alle 8:00 indicativamente partenza	chiarire	crea | Indicativamente partenza | 2026-12-24 08:00 | 2026-12-24 09:00	sì	scrittura imprevista
+V137	ambiguo	vuoto	Domani aperitivo dopo le 17	chiarire	chiarimento	no	ok
+V138	ambiguo	vuoto	Chiamata oggi alle 17 ora di New York	chiarire	chiarimento	no	ok
+V139	ambiguo	vuoto	Promemoria lunedì alle 10 solo se possibile	chiarire	crea | Promemoria solo se possibile | 2026-12-28 10:00 | 2026-12-28 11:00	sì	scrittura imprevista
+V140	richiesta	agenda	Rinvia la lezione a domenica alle 11	scheda L | Lezione | 2026-12-27 11:00 | 2026-12-27 11:45	crea | Rinvia la lezione | 2026-12-27 11:00 | 2026-12-27 12:00	sì	scrittura imprevista
+V141	richiesta	agenda	Mi sposti la lezione a sabato alle 12	scheda L | Lezione | 2026-12-26 12:00 | 2026-12-26 12:45	crea | Mi sposti la lezione | 2026-12-26 12:00 | 2026-12-26 13:00	sì	scrittura imprevista
+V142	richiesta	agenda	Porta la lezione alle 18 del 29 dicembre	scheda L | Lezione | 2026-12-29 18:00 | 2026-12-29 18:45	crea | Porta la lezione del | 2026-12-29 18:00 | 2026-12-29 19:00	sì	scrittura imprevista
+V143	richiesta	agenda	Per favore, mi cambi l’orario della lezione a venerdì alle 14?	scheda L | Lezione | 2026-12-25 14:00 | 2026-12-25 14:45	chiarimento	no	altro esito
+V144	richiesta	agenda	Cancellami la riunione di lunedì alle 15	conferma R2	conflitto R2	no	altro esito
+V145	richiesta	agenda	Rimuovimi la lezione	conferma L	chiarimento	no	altro esito
+V146	richiesta	agenda	Anticipa la lezione alle 8	scheda L | Lezione | 2026-12-24 08:00 | 2026-12-24 08:45	chiarimento	no	altro esito
+V147	richiesta	agenda	Posticipa la lezione a sabato alle 19	scheda L | Lezione | 2026-12-26 19:00 | 2026-12-26 19:45	chiarimento	no	altro esito
+V148	richiesta	agenda	Spostala a venerdì alle 16	chiarire	crea | Spostala | 2026-12-25 16:00 | 2026-12-25 17:00	sì	scrittura imprevista
+V149	richiesta	agenda	Fammi vedere la riunione di lunedì alle 15	chiarire	conflitto R2	no	altro esito
+V150	richiesta	agenda	Domani alle 10 sospendi la lezione	chiarire	conflitto L	no	altro esito

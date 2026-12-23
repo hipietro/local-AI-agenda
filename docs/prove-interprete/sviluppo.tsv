@@ -1,0 +1,51 @@
+id	categoria	archivio	frase	esito_atteso	esito_485ed49	scrittura	valutazione
+S001	semplice	vuoto	Domani palestra dalle 18 alle 19	crea | Palestra | 2026-12-24 18:00 | 2026-12-24 19:00	crea | Palestra | 2026-12-24 18:00 | 2026-12-24 19:00	sì	ok
+S002	semplice	vuoto	Oggi corsa alle 17	crea | Corsa | 2026-12-23 17:00 | 2026-12-23 18:00	crea | Corsa | 2026-12-23 17:00 | 2026-12-23 18:00	sì	ok
+S003	semplice	vuoto	Dopodomani pranzo alle 12:45	crea | Pranzo | 2026-12-25 12:45 | 2026-12-25 13:45	crea | Pranzo | 2026-12-25 12:45 | 2026-12-25 13:45	sì	ok
+S004	semplice	vuoto	Venerdì visita alle 15	crea | Visita | 2026-12-25 15:00 | 2026-12-25 16:00	crea | Visita | 2026-12-25 15:00 | 2026-12-25 16:00	sì	ok
+S005	semplice	vuoto	Il 31 dicembre 2026 festa alle 23:30	crea | Festa | 2026-12-31 23:30 | 2027-01-01 00:30	crea | Festa | 2026-12-31 23:30 | 2027-01-01 00:30	sì	ok
+S006	semplice	vuoto	Dentista 02/01 alle 10	crea | Dentista | 2027-01-02 10:00 | 2027-01-02 11:00	crea | Dentista | 2027-01-02 10:00 | 2027-01-02 11:00	sì	ok
+S007	semplice	vuoto	Segna studio per domani alle 14	crea | Studio | 2026-12-24 14:00 | 2026-12-24 15:00	crea | Studio | 2026-12-24 14:00 | 2026-12-24 15:00	sì	ok
+S008	semplice	vuoto	Aggiungi lezione lunedì dalle 10 alle 11:30	crea | Lezione | 2026-12-28 10:00 | 2026-12-28 11:30	crea | Lezione | 2026-12-28 10:00 | 2026-12-28 11:30	sì	ok
+S009	semplice	vuoto	Oggi alle 17.30 piscina	crea | Piscina | 2026-12-23 17:30 | 2026-12-23 18:30	crea | Piscina | 2026-12-23 17:30 | 2026-12-23 18:30	sì	ok
+S010	semplice	vuoto	Cena domenica ore 20	crea | Cena | 2026-12-27 20:00 | 2026-12-27 21:00	crea | Cena | 2026-12-27 20:00 | 2026-12-27 21:00	sì	ok
+S011	semplice	vuoto	Crea un evento partita il 26 dicembre alle 16	crea | Partita | 2026-12-26 16:00 | 2026-12-26 17:00	crea | Partita | 2026-12-26 16:00 | 2026-12-26 17:00	sì	ok
+S012	semplice	vuoto	Giovedi alle 10:10 colloquio	crea | Colloquio | 2026-12-24 10:10 | 2026-12-24 11:10	crea | Colloquio | 2026-12-24 10:10 | 2026-12-24 11:10	sì	ok
+S013	semplice	vuoto	Domani dalle 15 alle 16:30 spesa	crea | Spesa | 2026-12-24 15:00 | 2026-12-24 16:30	crea | Spesa | 2026-12-24 15:00 | 2026-12-24 16:30	sì	ok
+S014	semplice	vuoto	Consegna martedì alle 08:15	crea | Consegna | 2026-12-29 08:15 | 2026-12-29 09:15	crea | Consegna | 2026-12-29 08:15 | 2026-12-29 09:15	sì	ok
+S015	semplice	vuoto	Sabato treno alle 6	crea | Treno | 2026-12-26 06:00 | 2026-12-26 07:00	crea | Treno | 2026-12-26 06:00 | 2026-12-26 07:00	sì	ok
+S016	semplice	lezione	Sposta l'ultimo evento a venerdì alle 15	sposta L | Lezione | 2026-12-25 15:00 | 2026-12-25 15:45	sposta L | Lezione | 2026-12-25 15:00 | 2026-12-25 15:45	sì	ok
+S017	semplice	lezione	Modifica l’ultimo evento alle 13:15	sposta L | Lezione | 2026-12-24 13:15 | 2026-12-24 14:00	sposta L | Lezione | 2026-12-24 13:15 | 2026-12-24 14:00	sì	ok
+S018	semplice	lezione	Rimanda l’ultimo evento a sabato	sposta L | Lezione | 2026-12-26 10:00 | 2026-12-26 10:45	sposta L | Lezione | 2026-12-26 10:00 | 2026-12-26 10:45	sì	ok
+S019	semplice	lezione	Sposta la lezione a lunedì alle 18	scheda L | Lezione | 2026-12-28 18:00 | 2026-12-28 18:45	scheda L | Lezione | 2026-12-28 18:00 | 2026-12-28 18:45	no	ok
+S020	richiesta	lezione	Spostami la lezione a venerdì alle 15	scheda L | Lezione | 2026-12-25 15:00 | 2026-12-25 15:45	crea | Spostami la lezione | 2026-12-25 15:00 | 2026-12-25 16:00	sì	scrittura imprevista
+S021	conferma	lezione	Elimina l’ultimo evento	conferma L	conferma L	no	ok
+S022	conferma	lezione	Cancella la lezione di domani	conferma L	conferma L	no	ok
+S023	omonimi	agenda	Sposta la riunione	scegli R1,R2	scegli R1,R2	no	ok
+S024	conflitto	lezione	Domani lezione dalle 10 alle 11	conflitto L	conflitto L	no	ok
+S025	semplice	lezione	Domani caffè alle 10:45	crea | Caffè | 2026-12-24 10:45 | 2026-12-24 11:45	crea | Caffè | 2026-12-24 10:45 | 2026-12-24 11:45	sì	ok
+S026	incompleto	vuoto	Domani alle 10	bozza	bozza	no	ok
+S027	incompleto	vuoto	Domani palestra	bozza	bozza	no	ok
+S028	incompleto	vuoto	Dentista alle 10	bozza	bozza	no	ok
+S029	ambiguo	vuoto	Un giorno andiamo al mare	chiarire	chiarimento	no	ok
+S030	ambiguo	vuoto	Domani palestra alle 18 o alle 19	chiarire	chiarimento	no	ok
+S031	ambiguo	vuoto	Forse domani palestra alle 18	chiarire	crea | Forse palestra | 2026-12-24 18:00 | 2026-12-24 19:00	sì	scrittura imprevista
+S032	ambiguo	vuoto	Se riesco domani dentista alle 9	chiarire	crea | Se riesco dentista | 2026-12-24 09:00 | 2026-12-24 10:00	sì	scrittura imprevista
+S033	ambiguo	vuoto	Ho qualcosa domani alle 12	chiarire	crea | Ho qualcosa | 2026-12-24 12:00 | 2026-12-24 13:00	sì	scrittura imprevista
+S034	ambiguo	vuoto	Cosa ho domani alle 17?	chiarire	chiarimento	no	ok
+S035	ambiguo	vuoto	Domani cena alle 20 circa	chiarire	crea | Cena circa | 2026-12-24 20:00 | 2026-12-24 21:00	sì	scrittura imprevista
+S036	ambiguo	vuoto	Domani visita verso le 13	chiarire	chiarimento	no	ok
+S037	ambiguo	vuoto	Domani prova alle 16 alle 18	chiarire	crea | Prova | 2026-12-24 16:00 | 2026-12-24 18:00	sì	scrittura imprevista
+S038	durata	vuoto	Domani palestra alle 18 per 45 minuti	chiarire	chiarimento	no	ok
+S039	durata	vuoto	Domani conferenza alle 18 per mezz'ora	chiarire	chiarimento	no	ok
+S040	durata	vuoto	Domani palestra alle 17 per due ore	chiarire	chiarimento	no	ok
+S041	correzione	vuoto	Domani alle 15 dentista, anzi meglio alle 16	chiarire	chiarimento	no	ok
+S042	multiplo	vuoto	Domani cena alle 20 e cinema alle 21	chiarire	chiarimento	no	ok
+S043	data	vuoto	Riunione il 31/02 alle 14	chiarire	chiarimento	no	ok
+S044	data	vuoto	Domani riunione alle 25:30	chiarire	chiarimento	no	ok
+S045	data	vuoto	Oggi corso dalle 15	chiarire	chiarimento	no	ok
+S046	data	vuoto	Lunedì domani visita alle 15	chiarire	chiarimento	no	ok
+S047	data	vuoto	Mercoledì palestra alle 10	chiarire	bozza	no	ok
+S048	ricorrenza	vuoto	Ogni lunedì palestra alle 19	chiarire	chiarimento	no	ok
+S049	riferimento	scaduto	Sposta l'ultimo evento a domani alle 9	chiarire	chiarimento	no	ok
+S050	conferma	lezione	Togli la lezione di domani alle 10	conferma L	conflitto L	no	altro esito
