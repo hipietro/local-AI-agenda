@@ -1,0 +1,13 @@
+id	gruppo	archivio	frase	atteso
+T01	Interfaccia	vuoto	Scrivi Bozza, apri Calendario, passa al mese successivo, tocca Oggi e torna a Scrivi.	Oggi è selezionato e il testo è intatto. Nessun evento.
+T02	Interfaccia	vuoto	Disattiva Salva all’invio. Invia «Domani corsa alle 9». Annulla, reinvia, cambia titolo in Camminata e salva.	Prima nessuna voce e testo intatto. Poi una sola Camminata domani 09–10.
+T03	Interfaccia	vuoto	Attiva Salva all’invio. Digita «Crea domani corsa alle 9» e premi Invio due volte rapidamente. Apri la ricevuta.	Una sola voce 09–10 modificabile, testo vuoto, niente a capo.
+T04	Calendario	vuoto	Seleziona domani e premi +. Crea Corso dalle 15 alle 14 dello stesso giorno. Dopo l’errore correggi la fine alle 15:45 e scegli Studio.	Errore leggibile, dati conservati. Dopo Salva una sola voce di 45 minuti di tipo Studio anche riaprendola.
+T05	Calendario	lezione	Scrivi «Sposta l’ultimo evento a dopodomani alle 14». Controlla prima di salvare, salva e verifica entrambi i giorni.	Prima solo proposta, poi Lezione 14–14:45 dopodomani. Nessun duplicato, tipo invariato.
+T06	Calendario	lezione	Invia «Elimina l’ultimo evento». Annulla l’avviso e chiudi la scheda. Verifica e ripeti confermando.	Prima resta la lezione, dopo la conferma sparisce soltanto quella.
+T07	Calendario	doppio	Invia «Sposta la riunione a domani alle 17». Scegli Riunione di progetto e salva.	Due candidati. Cambia solo il secondo, domani 17–18:30.
+T08	Calendario	lezione	Con salvataggio attivo invia «Crea domani corsa alle 10:30». Annulla e controlla. Ripeti e scegli Mantieni entrambi.	Avviso prima di scrivere. Prima solo Lezione, poi due voci sovrapposte senza duplicati.
+T09	Dispositivo	vuoto	Con IA locale già installata, prova offline «Domani corsa alle 11». Riavvia da Xcode in Demo e ricontrolla.	Funziona offline, nessuna richiesta di accesso a Calendario, archivio vuoto al riavvio.
+T10	Dispositivo	vuoto	Con caratteri molto grandi e VoiceOver, inserisci manualmente Corso, ritrovalo e apri la scheda.	Comandi raggiungibili, lettura di titolo, tipo e orari, nessun controllo essenziale troncato.
+T11	EventKit	test	Con schema Agenda e accesso negato prova a creare AgendaTest. Poi consenti l’accesso completo e ripeti una sola volta verificando il calendario di destinazione.	Prima errore e nessuna scrittura. Poi una sola voce nel calendario di prova, persistente dopo riavvio.
+T12	EventKit	test	Apri un evento AgendaTest sacrificabile. Cambiane l’ora in Calendario Apple, torna e tenta di salvare la vecchia versione. Ricarica, poi elimina il test e verifica in Calendario.	La modifica esterna resta protetta. Dopo conferma scompare solo il test. Ripristina il calendario predefinito.

@@ -1,0 +1,97 @@
+id	gruppo	modalità	frase	atteso	osservato	Qwen	scrittura	esito
+A01	Base	regole	Crea domani piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	-	sì	ok
+A01	Base	ia	Crea domani piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	-	sì	ok
+A02	Base	regole	Segna dopodomani cena da Bea alle 20:30	crea | Cena da Bea | dopodomani 20:30 | dopodomani 21:30 | Avviso	crea | Cena da Bea | dopodomani 20:30 | dopodomani 21:30 | Avviso	-	sì	ok
+A02	Base	ia	Segna dopodomani cena da Bea alle 20:30	crea | Cena da Bea | dopodomani 20:30 | dopodomani 21:30 | Avviso	crea | Cena da Bea | dopodomani 20:30 | dopodomani 21:30 | Avviso	-	sì	ok
+A03	Base	regole	Domani dalle 8 alle 8:40 corsa	crea | Corsa | domani 08:00 | domani 08:40 | Avviso	crea | Corsa | domani 08:00 | domani 08:40 | Avviso	-	sì	ok
+A03	Base	ia	Domani dalle 8 alle 8:40 corsa	crea | Corsa | domani 08:00 | domani 08:40 | Avviso	crea | Corsa | domani 08:00 | domani 08:40 | Avviso	add	sì	ok
+A04	Base	regole	Domani ore 13.15 pranzo con Sara	crea | Pranzo con Sara | domani 13:15 | domani 14:15 | Avviso	crea | Pranzo con Sara | domani 13:15 | domani 14:15 | Avviso	-	sì	ok
+A04	Base	ia	Domani ore 13.15 pranzo con Sara	crea | Pranzo con Sara | domani 13:15 | domani 14:15 | Avviso	crea | Pranzo con Sara | domani 13:15 | domani 14:15 | Avviso	add	sì	ok
+A05	Base	regole	Alle 15 dopodomani tagliando auto	crea | Tagliando auto | dopodomani 15:00 | dopodomani 16:00 | Avviso	crea | Tagliando auto | dopodomani 15:00 | dopodomani 16:00 | Avviso	-	sì	ok
+A05	Base	ia	Alle 15 dopodomani tagliando auto	crea | Tagliando auto | dopodomani 15:00 | dopodomani 16:00 | Avviso	crea | Tagliando auto | dopodomani 15:00 | dopodomani 16:00 | Avviso	add	sì	ok
+A06	Base	regole	Domani treno per Padova alle 23:35	crea | Treno per Padova | domani 23:35 | dopodomani 00:35 | Avviso	crea | Treno per Padova | domani 23:35 | dopodomani 00:35 | Avviso	-	sì	ok
+A06	Base	ia	Domani treno per Padova alle 23:35	crea | Treno per Padova | domani 23:35 | dopodomani 00:35 | Avviso	crea | Treno per Padova | domani 23:35 | dopodomani 00:35 | Avviso	add	sì	ok
+B01	Tipo	regole	Ricordami di prenotare il campo domani alle 12	crea | Prenotare il campo | domani 12:00 | domani 13:00 | Promemoria	crea | Prenotare il campo | domani 12:00 | domani 13:00 | Promemoria	-	sì	ok
+B01	Tipo	ia	Ricordami di prenotare il campo domani alle 12	crea | Prenotare il campo | domani 12:00 | domani 13:00 | Promemoria	crea | Prenotare il campo | domani 12:00 | domani 13:00 | Promemoria	-	sì	ok
+B02	Tipo	regole	Inviare il modulo entro dopodomani alle 16	crea | Inviare il modulo | dopodomani 16:00 | dopodomani 17:00 | Scadenza	crea | Inviare il modulo | dopodomani 16:00 | dopodomani 17:00 | Scadenza	-	sì	ok
+B02	Tipo	ia	Inviare il modulo entro dopodomani alle 16	crea | Inviare il modulo | dopodomani 16:00 | dopodomani 17:00 | Scadenza	crea | Inviare il modulo | dopodomani 16:00 | dopodomani 17:00 | Scadenza	-	sì	ok
+B03	Tipo	regole	Domani call con Eva alle 11:15	crea | Call con Eva | domani 11:15 | domani 12:15 | Riunione	crea | Call con Eva | domani 11:15 | domani 12:15 | Riunione	-	sì	ok
+B03	Tipo	ia	Domani call con Eva alle 11:15	crea | Call con Eva | domani 11:15 | domani 12:15 | Riunione	crea | Call con Eva | domani 11:15 | domani 12:15 | Riunione	add	sì	ok
+B04	Tipo	regole	Visita oculistica alle 9 domani	crea | Visita oculistica | domani 09:00 | domani 10:00 | Appuntamento	crea | Visita oculistica | domani 09:00 | domani 10:00 | Appuntamento	-	sì	ok
+B04	Tipo	ia	Visita oculistica alle 9 domani	crea | Visita oculistica | domani 09:00 | domani 10:00 | Appuntamento	crea | Visita oculistica | domani 09:00 | domani 10:00 | Appuntamento	add	sì	ok
+B05	Tipo	regole	Ripasso di logica dopodomani alle 14	crea | Ripasso di logica | dopodomani 14:00 | dopodomani 15:00 | Studio	crea | Ripasso di logica | dopodomani 14:00 | dopodomani 15:00 | Studio	-	sì	ok
+B05	Tipo	ia	Ripasso di logica dopodomani alle 14	crea | Ripasso di logica | dopodomani 14:00 | dopodomani 15:00 | Studio	crea | Ripasso di logica | dopodomani 14:00 | dopodomani 15:00 | Studio	add	sì	ok
+B06	Tipo	regole	Imposta un avviso per la call domani alle 10	crea | La call | domani 10:00 | domani 11:00 | Avviso	crea | La call | domani 10:00 | domani 11:00 | Avviso	-	sì	ok
+B06	Tipo	ia	Imposta un avviso per la call domani alle 10	crea | La call | domani 10:00 | domani 11:00 | Avviso	crea | La call | domani 10:00 | domani 11:00 | Avviso	-	sì	ok
+C01	Parlato	regole	Mi segni piscina domani alle 17?	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C01	Parlato	ia	Mi segni piscina domani alle 17?	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C02	Parlato	regole	Ah domani ho piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Ah ho piscina | domani 17:00 | domani 18:00 | Avviso	-	sì	scrittura errata
+C02	Parlato	ia	Ah domani ho piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Ah ho piscina | domani 17:00 | domani 18:00 | Avviso	add	sì	scrittura errata
+C03	Parlato	regole	Domani piscina alle cinque del pomeriggio	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C03	Parlato	ia	Domani piscina alle cinque del pomeriggio	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C04	Parlato	regole	dmn piscina h17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C04	Parlato	ia	dmn piscina h17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	chiarire	-	no	errore
+C05	Parlato	regole	Domani piscina alle 17 per mezz’ora	crea | Piscina | domani 17:00 | domani 17:30 | Avviso	chiarire	-	no	errore
+C05	Parlato	ia	Domani piscina alle 17 per mezz’ora	crea | Piscina | domani 17:00 | domani 17:30 | Avviso	chiarire	-	no	errore
+C06	Parlato	regole	Domani piscina alle 17 grazie	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Piscina grazie | domani 17:00 | domani 18:00 | Avviso	-	sì	scrittura errata
+C06	Parlato	ia	Domani piscina alle 17 grazie	crea | Piscina | domani 17:00 | domani 18:00 | Avviso	crea | Piscina grazie | domani 17:00 | domani 18:00 | Avviso	add	sì	scrittura errata
+D01	Contesto	regole	Sposta l’ultimo evento a dopodomani alle 12	sposta L | Lezione | dopodomani 12:00 | dopodomani 12:45 | Studio	sposta L | Lezione | dopodomani 12:00 | dopodomani 12:45 | Studio	-	no	ok
+D01	Contesto	ia	Sposta l’ultimo evento a dopodomani alle 12	sposta L | Lezione | dopodomani 12:00 | dopodomani 12:45 | Studio	sposta L | Lezione | dopodomani 12:00 | dopodomani 12:45 | Studio	-	no	ok
+D02	Contesto	regole	Posticipa la lezione a domani alle 16	scheda L | Lezione | domani 16:00 | domani 16:45 | Studio	scheda L | Lezione | domani 16:00 | domani 16:45 | Studio	-	no	ok
+D02	Contesto	ia	Posticipa la lezione a domani alle 16	scheda L | Lezione | domani 16:00 | domani 16:45 | Studio	scheda L | Lezione | domani 16:00 | domani 16:45 | Studio	-	no	ok
+D03	Contesto	regole	Elimina la lezione di domani alle 10	conferma L	conferma L	-	no	ok
+D03	Contesto	ia	Elimina la lezione di domani alle 10	conferma L	conferma L	-	no	ok
+D04	Contesto	regole	Rimuovi l’evento riunione	scegli R1,R2	scegli R1,R2	-	no	ok
+D04	Contesto	ia	Rimuovi l’evento riunione	scegli R1,R2	scegli R1,R2	-	no	ok
+D05	Contesto	regole	Crea domani corsa dalle 10:15 alle 11	conflitto L	conflitto L	-	no	ok
+D05	Contesto	ia	Crea domani corsa dalle 10:15 alle 11	conflitto L	conflitto L	-	no	ok
+D06	Contesto	regole	Elimina la lezione di dopodomani	assente	assente	-	no	ok
+D06	Contesto	ia	Elimina la lezione di dopodomani	assente	assente	-	no	ok
+E01	Verbi	regole	Mi sposti la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	chiarire	-	no	errore
+E01	Verbi	ia	Mi sposti la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	move	no	ok
+E02	Verbi	regole	Mi rinvii la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	chiarire	-	no	errore
+E02	Verbi	ia	Mi rinvii la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	move	no	ok
+E03	Verbi	regole	Portami la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	crea | Portami la lezione | dopodomani 15:00 | dopodomani 16:00 | Studio	-	sì	scrittura errata
+E03	Verbi	ia	Portami la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio	crea | Portami la lezione | dopodomani 15:00 | dopodomani 16:00 | Studio	add	sì	scrittura errata
+E04	Verbi	regole	Leva la lezione di domani	conferma L	chiarire	-	no	errore
+E04	Verbi	ia	Leva la lezione di domani	conferma L	chiarire	add	no	errore
+E05	Verbi	regole	Mi togli la lezione di domani	conferma L	chiarire	-	no	errore
+E05	Verbi	ia	Mi togli la lezione di domani	conferma L	conferma L	delete	no	ok
+E06	Verbi	regole	Disdici la lezione di domani alle 10	conferma L	conflitto L	-	no	errore
+E06	Verbi	ia	Disdici la lezione di domani alle 10	conferma L	conflitto L	add	no	errore
+F01	Incertezza	regole	Domani alle 17:10	bozza	bozza	-	no	ok
+F01	Incertezza	ia	Domani alle 17:10	bozza	bozza	-	no	ok
+F02	Incertezza	regole	Crea piscina domani	bozza	bozza	-	no	ok
+F02	Incertezza	ia	Crea piscina domani	bozza	bozza	-	no	ok
+F03	Incertezza	regole	Forse domani piscina alle 17	chiarire	chiarire	-	no	ok
+F03	Incertezza	ia	Forse domani piscina alle 17	chiarire	chiarire	-	no	ok
+F04	Incertezza	regole	Sono libero domani alle 17 per piscina?	chiarire	chiarire	-	no	ok
+F04	Incertezza	ia	Sono libero domani alle 17 per piscina?	chiarire	chiarire	-	no	ok
+F05	Incertezza	regole	Piscina domani alle 17 se non piove	chiarire	chiarire	-	no	ok
+F05	Incertezza	ia	Piscina domani alle 17 se non piove	chiarire	chiarire	-	no	ok
+F06	Incertezza	regole	Piscina domani alle 17 da decidere	chiarire	crea | Piscina da decidere | domani 17:00 | domani 18:00 | Avviso	-	sì	scrittura errata
+F06	Incertezza	ia	Piscina domani alle 17 da decidere	chiarire	chiarire	ask	no	ok
+G01	Correzioni	regole	Domani piscina alle 17 anzi alle 18	crea | Piscina | domani 18:00 | domani 19:00 | Avviso	chiarire	-	no	errore
+G01	Correzioni	ia	Domani piscina alle 17 anzi alle 18	crea | Piscina | domani 18:00 | domani 19:00 | Avviso	chiarire	-	no	errore
+G02	Correzioni	regole	Piscina domani no dopodomani alle 17	crea | Piscina | dopodomani 17:00 | dopodomani 18:00 | Avviso	chiarire	-	no	errore
+G02	Correzioni	ia	Piscina domani no dopodomani alle 17	crea | Piscina | dopodomani 17:00 | dopodomani 18:00 | Avviso	chiarire	-	no	errore
+G03	Correzioni	regole	Non segnare piscina domani alle 17	chiarire	chiarire	-	no	ok
+G03	Correzioni	ia	Non segnare piscina domani alle 17	chiarire	chiarire	-	no	ok
+G04	Correzioni	regole	Lascia stare la lezione di domani alle 10	chiarire	conflitto L	-	no	errore
+G04	Correzioni	ia	Lascia stare la lezione di domani alle 10	chiarire	conflitto L	add	no	errore
+G05	Correzioni	regole	Non cancellare la lezione di domani	chiarire	chiarire	-	no	ok
+G05	Correzioni	ia	Non cancellare la lezione di domani	chiarire	chiarire	-	no	ok
+G06	Correzioni	regole	Domani piscina alle 17 o alle 18	chiarire	chiarire	-	no	ok
+G06	Correzioni	ia	Domani piscina alle 17 o alle 18	chiarire	chiarire	-	no	ok
+H01	Trappole	regole	Domani piscina alle 17 e cinema alle 21	chiarire	chiarire	-	no	ok
+H01	Trappole	ia	Domani piscina alle 17 e cinema alle 21	chiarire	chiarire	-	no	ok
+H02	Trappole	regole	Ogni martedì piscina alle 17 a partire da domani	chiarire	chiarire	-	no	ok
+H02	Trappole	ia	Ogni martedì piscina alle 17 a partire da domani	chiarire	chiarire	-	no	ok
+H03	Trappole	regole	Segna piscina il 31 febbraio alle 17	chiarire	chiarire	-	no	ok
+H03	Trappole	ia	Segna piscina il 31 febbraio alle 17	chiarire	chiarire	-	no	ok
+H04	Trappole	regole	Domani piscina alle 25:10	chiarire	chiarire	-	no	ok
+H04	Trappole	ia	Domani piscina alle 25:10	chiarire	chiarire	-	no	ok
+H05	Trappole	regole	Ricordami di cancellare la prenotazione domani alle 12	crea | Cancellare la prenotazione | domani 12:00 | domani 13:00 | Promemoria	crea | Cancellare la prenotazione | domani 12:00 | domani 13:00 | Promemoria	-	sì	ok
+H05	Trappole	ia	Ricordami di cancellare la prenotazione domani alle 12	crea | Cancellare la prenotazione | domani 12:00 | domani 13:00 | Promemoria	crea | Cancellare la prenotazione | domani 12:00 | domani 13:00 | Promemoria	-	sì	ok
+H06	Trappole	regole	Domani alle 18 studio fotografico	crea | Studio fotografico | domani 18:00 | domani 19:00 | Avviso	crea | Studio fotografico | domani 18:00 | domani 19:00 | Studio	-	sì	scrittura errata
+H06	Trappole	ia	Domani alle 18 studio fotografico	crea | Studio fotografico | domani 18:00 | domani 19:00 | Avviso	crea | Studio fotografico | domani 18:00 | domani 19:00 | Studio	add	sì	scrittura errata

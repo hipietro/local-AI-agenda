@@ -2,6 +2,22 @@
 
 Agenda per iPhone in SwiftUI, in italiano, da iOS 17. Puoi scrivere un impegno o gestirlo dal calendario mensile. Swift interpreta date e orari. Il modello opzionale Qwen3 aiuta a capire l’azione richiesta quando il verbo non è riconosciuto. Puoi scegliere se creare subito i nuovi impegni o controllare prima la scheda.
 
+## Installazione da GitHub
+
+Il progetto è un prototipo da compilare su Mac. Servono Git, Xcode con supporto iOS e un simulatore iPhone oppure un iPhone con iOS 17 o successivo compatibile con Xcode. Per il primo avvio usa **Agenda Demo**. Puoi provare l’interfaccia senza dare accesso ai tuoi calendari.
+
+Nel Terminale del Mac esegui
+
+```bash
+git clone https://github.com/hipietro/local-AI-agenda.git
+cd local-AI-agenda
+open Agenda.xcodeproj
+```
+
+Per la versione con Qwen segui il passaggio facoltativo qui sotto e riapri il progetto. Altrimenti vai direttamente a [Avvio in Xcode](#avvio-in-xcode). Se scarichi un archivio ZIP, estrailo e apri il progetto dalla cartella estratta. Per registrare i test guidati usa il clone Git.
+
+> **Prima di usare il calendario reale** lascia disattivato **Salva all’invio** e leggi le proposte. Alcune frasi colloquiali possono creare un nuovo evento al posto di uno spostamento. Consulta le [48 prove con esempi di errore](docs/prove-uso/README.md).
+
 ## Preparare l’IA locale
 
 Per includere il modello nel simulatore e su iPhone, dalla radice del progetto esegui una volta sul Mac
@@ -22,7 +38,13 @@ Senza preparazione puoi compilare e usare il calendario, la scheda manuale e l�
 
 Lo schema Demo parte senza debugger per evitare attese durante il collegamento al simulatore. Per usare i breakpoint nella demo, attiva **Debug executable** in **Product → Scheme → Edit Scheme → Run → Info**. Lo schema **Agenda** mantiene il debugger attivo.
 
-Per l’iPhone fisico scegli il dispositivo come destinazione. Se Xcode richiede la firma, seleziona il target **Agenda**, poi **Signing & Capabilities** e il tuo **Team**.
+### Installazione su iPhone
+
+1. Aggiungi il tuo Apple Account in **Xcode → Settings → Apple Accounts**. Collega l’iPhone sbloccato al Mac e completa l’abbinamento. Se richiesto, segui la procedura Apple per la [modalità sviluppatore](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/).
+2. Seleziona il progetto, poi **Targets → Agenda → Signing & Capabilities**. Attiva **Automatically manage signing** e scegli il tuo **Team**. Se l’identificatore è occupato, imposta un **Bundle Identifier** univoco. Per mantenere il Team solo in locale puoi definirlo con `DEVELOPMENT_TEAM = ID_DEL_TEAM` in `Signing.local.xcconfig` alla radice.
+3. Scegli il tuo iPhone come destinazione, lascia **Agenda Demo** e premi **⌘R**. Controlla il banner dei dati temporanei e prova un comando. Per collegare Calendario Apple leggi [le precauzioni](#calendario-apple) e avvia lo schema **Agenda**. [Guida Apple alla firma e all’avvio](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices).
+
+Se manca il menu IA, chiudi Xcode, esegui di nuovo `./scripts/prepara-ia.sh` dalla radice e verifica che termini con “IA locale pronta”. Riapri il progetto e ricompila. Se manca il simulatore, installa un runtime iOS da Xcode oppure seleziona il dispositivo fisico.
 
 ## Scrivere e salvare
 
@@ -70,6 +92,12 @@ Lo schema Demo passa l’argomento di avvio `--demo` da Xcode. Se riapri l’app
 - “Sposta la riunione” cerca i titoli da oggi per i prossimi 12 mesi. Se ci sono più corrispondenze, scegli quale aprire. Per gli spostamenti per titolo controlla la scheda e salva.
 - L’interprete gestisce un impegno alla volta. Se una frase non viene riconosciuta, puoi portarla nella scheda manuale. Le sovrapposizioni richiedono una scelta. Le eliminazioni richiedono sempre conferma.
 - Le serie, gli inviti e gli eventi di giornata intera si consultano in sola lettura. Per modificarli usa Calendario Apple.
+
+## Come si comporta con richieste spontanee?
+
+Nel [confronto su 48 frasi sintetiche](docs/prove-uso/README.md) con salvataggio immediato in memoria, 35 esiti esatti con IA locale e 31 con sole regole. Qwen ha classificato l’azione in 18 casi. Le sei varianti colloquiali di “piscina domani alle 17” hanno richiesto tutte un intervento. Il campione include difficoltà intenzionali e misura il primo invio sul Mac.
+
+Per provare l’app sul tuo dispositivo apri i [12 test funzionali e il registro guidato](docs/prove-uso/README.md#prova-guidata). Il registro calcola le percentuali per categoria e salva i risultati solo sul Mac.
 
 ## Codice e verifiche
 

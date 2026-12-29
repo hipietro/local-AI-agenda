@@ -9,3 +9,4 @@ xcuserdata/
 /Vendor/
 *.gguf
 /Signing.local.xcconfig
+/risultati-locali/

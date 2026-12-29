@@ -1,5 +1,7 @@
 # Piano di verifica
 
+Per eseguire le prove una alla volta usa il [registro guidato con 12 test funzionali e 48 richieste](prove-uso/README.md). Il confronto automatico Mac e le misure manuali su iPhone restano separati.
+
 Le soglie sono obiettivi iniziali. Non sono ancora disponibili misure su un iPhone fisico.
 
 ## Stato delle verifiche

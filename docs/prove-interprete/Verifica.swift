@@ -3,12 +3,15 @@ import Foundation
 private actor MeasuredClassifier: IntentClassifier {
     let engine: any IntentClassifier
     private(set) var count = 0
+    private(set) var lastIntent: AgendaIntent?
 
     init(_ engine: any IntentClassifier) { self.engine = engine }
 
     func classify(_ text: String) async throws -> AgendaIntent {
         count += 1
-        return try await engine.classify(text)
+        let intent = try await engine.classify(text)
+        lastIntent = intent
+        return intent
     }
 
     func unload() async { await engine.unload() }
@@ -26,6 +29,10 @@ struct Verifica {
             #else
             throw ClassifierError.unavailable
             #endif
+        }
+        if CommandLine.arguments.contains("--naturale") {
+            try await naturalLanguage(classifier)
+            return
         }
         let previews = !CommandLine.arguments.contains("--automatico")
             && (classifier != nil || CommandLine.arguments.contains("--anteprime"))
@@ -83,8 +90,35 @@ struct Verifica {
         }
     }
 
+    // Keep the original regression set and its grading unchanged.
+    private static func naturalLanguage(_ classifier: MeasuredClassifier?) async throws {
+        let path = "docs/prove-uso/frasi.tsv"
+        let lines = try String(contentsOfFile: path, encoding: .utf8).split(whereSeparator: \.isNewline)
+        var ids = Set<String>()
+        print("id\tgruppo\tmodalità\tfrase\tatteso\tosservato\tQwen\tscrittura\tesito")
+        for line in lines.dropFirst() {
+            let fields = line.components(separatedBy: "\t")
+            guard fields.count == 5, ids.insert(fields[0]).inserted else { throw CocoaError(.fileReadCorruptFile) }
+            let prompt = fields[3], expected = fields[4]
+            for engine in [nil, classifier] as [MeasuredClassifier?] {
+                let initial = await engine?.count ?? 0
+                let result = try await run(fixture: fields[2], prompt: prompt, classifier: engine,
+                                           previews: false, natural: true)
+                let call = (await engine?.count ?? 0) > initial
+                let label = call ? (await engine?.lastIntent?.rawValue ?? "?") : "-"
+                let wantsWrite = expected.hasPrefix("crea | ")
+                let ok = result.outcome == expected && result.wrote == wantsWrite &&
+                    (wantsWrite || result.keptText)
+                let status = ok ? "ok" : (result.wrote ? "scrittura errata" : "errore")
+                print([fields[0], fields[1], engine == nil ? "regole" : "ia", prompt, expected,
+                       result.outcome, label, result.wrote ? "sì" : "no", status].joined(separator: "\t"))
+                if classifier == nil { break }
+            }
+        }
+    }
+
     @MainActor
-    static func run(fixture: String, prompt: String, classifier: (any IntentClassifier)?, previews: Bool) async throws
+    static func run(fixture: String, prompt: String, classifier: (any IntentClassifier)?, previews: Bool, natural: Bool = false) async throws
         -> (outcome: String, wrote: Bool, keptText: Bool, preview: Bool) {
         var calendar = Calendar.agenda
         calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
@@ -97,7 +131,8 @@ struct Verifica {
         func event(_ id: String, _ title: String, _ start: String, _ end: String) -> Event {
             Event(id: id, title: title, start: format.date(from: start)!, end: format.date(from: end)!)
         }
-        let lesson = event("L", "Lezione", "2026-12-24 10:00", "2026-12-24 10:45")
+        var lesson = event("L", "Lezione", "2026-12-24 10:00", "2026-12-24 10:45")
+        if natural { lesson.kind = .study }
         let first = event("R1", "Riunione", "2026-12-24 09:00", "2026-12-24 09:45")
         let second = event("R2", "Riunione di progetto", "2026-12-28 15:00", "2026-12-28 16:30")
         let store = MemoryStore()
@@ -106,6 +141,9 @@ struct Verifica {
         case "lezione":
             store.records = [lesson]
             store.lastCreatedID = lesson.id
+        case "doppio":
+            store.records = [first, event("R2", "Riunione di progetto", "2026-12-25 15:00", "2026-12-25 16:30")]
+            store.lastCreatedID = "R2"
         case "agenda":
             store.records = [first, second, lesson]
             store.lastCreatedID = lesson.id
@@ -126,7 +164,7 @@ struct Verifica {
         func details(_ title: String, _ start: Date, _ end: Date) -> String {
             [title, format.string(from: start), format.string(from: end)].joined(separator: " | ")
         }
-        let outcome: String
+        var outcome: String
         if let saved = model.receipt?.event, store.records.contains(saved) {
             let summary = details(saved.title, saved.start, saved.end)
             if store.records.count == before.count + 1, before.allSatisfy(store.records.contains),
@@ -158,6 +196,16 @@ struct Verifica {
             outcome = "scegli " + model.candidates.map(\.id).joined(separator: ",")
         } else {
             outcome = model.message == nil ? "nessun riscontro" : "chiarimento"
+        }
+        if natural {
+            if outcome.hasPrefix("crea | ") || outcome.hasPrefix("scheda ") || outcome.hasPrefix("sposta ") {
+                let kind = model.receipt?.event.kind ?? model.editor?.draft.kind
+                outcome = outcome.replacingOccurrences(of: "2026-12-24 ", with: "domani ")
+                    .replacingOccurrences(of: "2026-12-25 ", with: "dopodomani ")
+                    + " | " + (kind?.name ?? "-")
+            } else if outcome == "chiarimento" {
+                outcome = model.message?.hasPrefix("Nessun evento corrispondente") == true ? "assente" : "chiarire"
+            }
         }
         return (outcome, wrote, model.text == prompt, model.editor?.awaitingSave == true)
     }

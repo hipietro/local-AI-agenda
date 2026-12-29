@@ -1,0 +1,49 @@
+id	gruppo	archivio	frase	atteso
+A01	Base	vuoto	Crea domani piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+A02	Base	vuoto	Segna dopodomani cena da Bea alle 20:30	crea | Cena da Bea | dopodomani 20:30 | dopodomani 21:30 | Avviso
+A03	Base	vuoto	Domani dalle 8 alle 8:40 corsa	crea | Corsa | domani 08:00 | domani 08:40 | Avviso
+A04	Base	vuoto	Domani ore 13.15 pranzo con Sara	crea | Pranzo con Sara | domani 13:15 | domani 14:15 | Avviso
+A05	Base	vuoto	Alle 15 dopodomani tagliando auto	crea | Tagliando auto | dopodomani 15:00 | dopodomani 16:00 | Avviso
+A06	Base	vuoto	Domani treno per Padova alle 23:35	crea | Treno per Padova | domani 23:35 | dopodomani 00:35 | Avviso
+B01	Tipo	vuoto	Ricordami di prenotare il campo domani alle 12	crea | Prenotare il campo | domani 12:00 | domani 13:00 | Promemoria
+B02	Tipo	vuoto	Inviare il modulo entro dopodomani alle 16	crea | Inviare il modulo | dopodomani 16:00 | dopodomani 17:00 | Scadenza
+B03	Tipo	vuoto	Domani call con Eva alle 11:15	crea | Call con Eva | domani 11:15 | domani 12:15 | Riunione
+B04	Tipo	vuoto	Visita oculistica alle 9 domani	crea | Visita oculistica | domani 09:00 | domani 10:00 | Appuntamento
+B05	Tipo	vuoto	Ripasso di logica dopodomani alle 14	crea | Ripasso di logica | dopodomani 14:00 | dopodomani 15:00 | Studio
+B06	Tipo	vuoto	Imposta un avviso per la call domani alle 10	crea | La call | domani 10:00 | domani 11:00 | Avviso
+C01	Parlato	vuoto	Mi segni piscina domani alle 17?	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+C02	Parlato	vuoto	Ah domani ho piscina alle 17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+C03	Parlato	vuoto	Domani piscina alle cinque del pomeriggio	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+C04	Parlato	vuoto	dmn piscina h17	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+C05	Parlato	vuoto	Domani piscina alle 17 per mezz’ora	crea | Piscina | domani 17:00 | domani 17:30 | Avviso
+C06	Parlato	vuoto	Domani piscina alle 17 grazie	crea | Piscina | domani 17:00 | domani 18:00 | Avviso
+D01	Contesto	lezione	Sposta l’ultimo evento a dopodomani alle 12	sposta L | Lezione | dopodomani 12:00 | dopodomani 12:45 | Studio
+D02	Contesto	lezione	Posticipa la lezione a domani alle 16	scheda L | Lezione | domani 16:00 | domani 16:45 | Studio
+D03	Contesto	lezione	Elimina la lezione di domani alle 10	conferma L
+D04	Contesto	doppio	Rimuovi l’evento riunione	scegli R1,R2
+D05	Contesto	lezione	Crea domani corsa dalle 10:15 alle 11	conflitto L
+D06	Contesto	lezione	Elimina la lezione di dopodomani	assente
+E01	Verbi	lezione	Mi sposti la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio
+E02	Verbi	lezione	Mi rinvii la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio
+E03	Verbi	lezione	Portami la lezione a dopodomani alle 15	scheda L | Lezione | dopodomani 15:00 | dopodomani 15:45 | Studio
+E04	Verbi	lezione	Leva la lezione di domani	conferma L
+E05	Verbi	lezione	Mi togli la lezione di domani	conferma L
+E06	Verbi	lezione	Disdici la lezione di domani alle 10	conferma L
+F01	Incertezza	vuoto	Domani alle 17:10	bozza
+F02	Incertezza	vuoto	Crea piscina domani	bozza
+F03	Incertezza	vuoto	Forse domani piscina alle 17	chiarire
+F04	Incertezza	vuoto	Sono libero domani alle 17 per piscina?	chiarire
+F05	Incertezza	vuoto	Piscina domani alle 17 se non piove	chiarire
+F06	Incertezza	vuoto	Piscina domani alle 17 da decidere	chiarire
+G01	Correzioni	vuoto	Domani piscina alle 17 anzi alle 18	crea | Piscina | domani 18:00 | domani 19:00 | Avviso
+G02	Correzioni	vuoto	Piscina domani no dopodomani alle 17	crea | Piscina | dopodomani 17:00 | dopodomani 18:00 | Avviso
+G03	Correzioni	vuoto	Non segnare piscina domani alle 17	chiarire
+G04	Correzioni	lezione	Lascia stare la lezione di domani alle 10	chiarire
+G05	Correzioni	lezione	Non cancellare la lezione di domani	chiarire
+G06	Correzioni	vuoto	Domani piscina alle 17 o alle 18	chiarire
+H01	Trappole	vuoto	Domani piscina alle 17 e cinema alle 21	chiarire
+H02	Trappole	vuoto	Ogni martedì piscina alle 17 a partire da domani	chiarire
+H03	Trappole	vuoto	Segna piscina il 31 febbraio alle 17	chiarire
+H04	Trappole	vuoto	Domani piscina alle 25:10	chiarire
+H05	Trappole	vuoto	Ricordami di cancellare la prenotazione domani alle 12	crea | Cancellare la prenotazione | domani 12:00 | domani 13:00 | Promemoria
+H06	Trappole	vuoto	Domani alle 18 studio fotografico	crea | Studio fotografico | domani 18:00 | domani 19:00 | Avviso
