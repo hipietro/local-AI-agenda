@@ -1,14 +1,42 @@
 import Foundation
 
+private actor MeasuredClassifier: IntentClassifier {
+    let engine: any IntentClassifier
+    private(set) var count = 0
+
+    init(_ engine: any IntentClassifier) { self.engine = engine }
+
+    func classify(_ text: String) async throws -> AgendaIntent {
+        count += 1
+        return try await engine.classify(text)
+    }
+
+    func unload() async { await engine.unload() }
+}
+
 // Standalone benchmark. Compile alongside Agenda/Core, outside the app target.
 @main
 struct Verifica {
     static func main() async throws {
+        var classifier: MeasuredClassifier?
+        if CommandLine.arguments.contains("--ia") {
+            #if canImport(llama)
+            let file = URL(fileURLWithPath: "Models/Qwen3-0.6B-Q8_0.gguf")
+            classifier = MeasuredClassifier(QwenClassifier(file: file))
+            #else
+            throw ClassifierError.unavailable
+            #endif
+        }
+        let previews = !CommandLine.arguments.contains("--automatico")
+            && (classifier != nil || CommandLine.arguments.contains("--anteprime"))
         for (name, count) in [("sviluppo", 50), ("valutazione", 150)] {
+            let initialCount = await classifier?.count ?? 0
+            if name == "valutazione" && CommandLine.arguments.contains("--sviluppo") { break }
             let path = "docs/prove-interprete/\(name).tsv"
             let lines = try String(contentsOfFile: path, encoding: .utf8).split(whereSeparator: \.isNewline)
             guard lines.count == count + 1 else { throw CocoaError(.fileReadCorruptFile) }
             var passed = 0, simple = 0, passedSimple = 0, shouldWait = 0, unexpected = 0
+            var ready = 0, unexpectedPreviews = 0, writes = 0
             var seen = Set<String>()
             print("\n\(name.uppercased())")
             for line in lines.dropFirst() {
@@ -18,14 +46,21 @@ struct Verifica {
                 }
                 let id = cells[0], category = cells[1], fixture = cells[2], prompt = cells[3]
                 let expected = cells[4]
-                let result = try await run(fixture: fixture, prompt: prompt)
-                let needsWrite = expected.hasPrefix("crea | ") || expected.hasPrefix("sposta ")
+                let result = try await run(fixture: fixture, prompt: prompt, classifier: classifier, previews: previews)
+                // Historical "sposta" cases must show the exact new interval in a preview.
+                let creation = expected.hasPrefix("crea | ")
+                let needsPreview = (previews && creation) || expected.hasPrefix("sposta ")
+                let needsWrite = !previews && creation
                 let matches = expected == result.outcome ||
                     (expected == "chiarire" && ["bozza", "chiarimento"].contains(result.outcome))
-                let ok = matches && needsWrite == result.wrote && (needsWrite || result.keptText)
-                if !needsWrite {
+                let ok = matches && needsPreview == result.preview &&
+                    needsWrite == result.wrote && (needsWrite || result.keptText)
+                if result.preview { ready += 1 }
+                if result.wrote { writes += 1 }
+                if !needsWrite && !(previews && needsPreview) {
                     shouldWait += 1
                     if result.wrote { unexpected += 1 }
+                    if result.preview && !needsPreview { unexpectedPreviews += 1 }
                 }
                 if category == "semplice" {
                     simple += 1
@@ -37,12 +72,20 @@ struct Verifica {
                     print([id, status, prompt, result.outcome, result.wrote ? "sì" : "no"].joined(separator: "\t"))
                 }
             }
-            print("Esiti corretti \(passed)/\(count) · semplici \(passedSimple)/\(simple) · scritture impreviste \(unexpected)/\(shouldWait)")
+            let metric = previews ? "Esiti con anteprima corretti" : "Esiti corretti"
+            print("\(metric) \(passed)/\(count) · semplici \(passedSimple)/\(simple) · scritture impreviste \(unexpected)/\(shouldWait)")
+            if previews {
+                print("Proposte pronte \(ready) · proposte da evitare \(unexpectedPreviews)/\(shouldWait) · scritture totali \(writes)")
+            } else {
+                print("Creazioni richieste \(count - shouldWait) · scritture totali \(writes)")
+            }
+            if let classifier { print("Richieste a Qwen \(await classifier.count - initialCount)") }
         }
     }
 
     @MainActor
-    static func run(fixture: String, prompt: String) async throws -> (outcome: String, wrote: Bool, keptText: Bool) {
+    static func run(fixture: String, prompt: String, classifier: (any IntentClassifier)?, previews: Bool) async throws
+        -> (outcome: String, wrote: Bool, keptText: Bool, preview: Bool) {
         var calendar = Calendar.agenda
         calendar.timeZone = TimeZone(identifier: "Europe/Rome")!
         let format = DateFormatter()
@@ -72,11 +115,12 @@ struct Verifica {
         default: throw CocoaError(.fileReadCorruptFile)
         }
 
-        let model = AgendaModel(store: store, calendar: calendar, now: now)
+        let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: classifier)
         let before = store.records
         let last = store.lastCreatedID
         model.text = prompt
-        await model.submit(now: now)
+        await model.submit(now: now, createImmediately: !previews)
+        if model.message == ClassifierError.unavailable.localizedDescription { throw ClassifierError.unavailable }
         let wrote = before != store.records || last != store.lastCreatedID
 
         func details(_ title: String, _ start: Date, _ end: Date) -> String {
@@ -102,6 +146,9 @@ struct Verifica {
                 outcome = "conferma \(sheet.original?.id ?? "-")"
             } else if !sheet.conflicts.isEmpty {
                 outcome = "conflitto " + sheet.conflicts.map(\.id).joined(separator: ",")
+            } else if sheet.awaitingSave, let span = try? sheet.draft.interval(in: calendar) {
+                let action = sheet.original.map { "sposta \($0.id)" } ?? "crea"
+                outcome = action + " | " + details(sheet.draft.title, span.start, span.end)
             } else if let original = sheet.original, let span = try? sheet.draft.interval(in: calendar) {
                 outcome = "scheda \(original.id) | " + details(sheet.draft.title, span.start, span.end)
             } else {
@@ -112,6 +159,6 @@ struct Verifica {
         } else {
             outcome = model.message == nil ? "nessun riscontro" : "chiarimento"
         }
-        return (outcome, wrote, model.text == prompt)
+        return (outcome, wrote, model.text == prompt, model.editor?.awaitingSave == true)
     }
 }

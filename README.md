@@ -1,6 +1,18 @@
-# Local AI Agenda · 0.1.0
+# Local AI Agenda
 
-Agenda per iPhone in SwiftUI, in italiano, da iOS 17. Puoi scrivere un impegno o gestirlo dal calendario mensile. Il testo viene interpretato sul dispositivo con regole per comandi semplici. La prova con un modello linguistico è ancora da fare.
+Agenda per iPhone in SwiftUI, in italiano, da iOS 17. Puoi scrivere un impegno o gestirlo dal calendario mensile. Swift interpreta date e orari. Il modello opzionale Qwen3 aiuta a capire l’azione richiesta quando il verbo non è riconosciuto. Puoi scegliere se creare subito i nuovi impegni o controllare prima la scheda.
+
+## Preparare l’IA locale
+
+Per includere il modello nel simulatore e su iPhone, dalla radice del progetto esegui una volta sul Mac
+
+```bash
+./scripts/prepara-ia.sh
+```
+
+Lo script scarica [llama.cpp b8500](https://github.com/ggml-org/llama.cpp/releases/tag/b8500) e [Qwen3-0.6B Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF), circa 813 MB in totale, e verifica i due SHA-256 prima di installarli. I binari sono esclusi da Git. I pesi aggiungono circa 639 MB alla build. L’app funziona offline e il modello riceve solo il testo digitato. Le licenze [MIT](Models/LICENSE-llama.txt) e [Apache 2.0](Models/LICENSE-Qwen.txt) sono incluse nel pacchetto.
+
+Senza preparazione puoi compilare e usare il calendario, la scheda manuale e l’interprete a regole. Se Xcode era già aperto, riapri il progetto dopo l’installazione.
 
 ## Avvio in Xcode
 
@@ -12,20 +24,43 @@ Lo schema Demo parte senza debugger per evitare attese durante il collegamento a
 
 Per l’iPhone fisico scegli il dispositivo come destinazione. Se Xcode richiede la firma, seleziona il target **Agenda**, poi **Signing & Capabilities** e il tuo **Team**.
 
+## Scrivere e salvare
+
+Su Xcode 27, nella barra di **Device Hub**, seleziona il simulatore e attiva **Capture Keyboard**. Tocca il campo in **Scrivi**. Il tasto Invio del Mac e il pulsante **Invia** eseguono la stessa operazione.
+
+**Salva all’invio** è attivo inizialmente in **Agenda Demo** e disattivato in **Agenda**. L’app ricorda le due preferenze separatamente. Se lo attivi, una nuova voce completa, con data e ora future e senza conflitti, viene salvata subito. Tocca la ricevuta per correggerla. Le modifiche, le eliminazioni, gli orari già trascorsi e gli impegni incompleti richiedono ancora un controllo.
+
 ## Prima prova
+
+Quando il modello è incluso trovi il menu **IA locale** accanto a **Scrivi**. Puoi scegliere **Solo regole** per confrontare la stessa frase. La prima richiesta al modello può richiedere alcuni secondi. I verbi espliciti già gestiti da Swift non richiedono il caricamento del modello.
 
 | Scrivi e premi Invia | Cosa succede |
 | --- | --- |
-| Domani palestra dalle 18 alle 19 | Vedi la conferma con giorno e orari. Toccala per aprire la scheda. |
-| Sposta l’ultimo evento a domani alle 15 | Lo stesso impegno passa alle 15–16. Anche gli eventi creati a mano possono essere l’ultimo evento. |
+| Domani palestra dalle 18 alle 19 | Con Salva all’invio attivo vedi la ricevuta. Altrimenti si apre la scheda. |
+| Sposta l’ultimo evento a domani alle 15 | Verifica la nuova fascia 15–16 e salva. Anche un evento creato a mano può essere l’ultimo evento. |
 | Elimina l’ultimo evento | Leggi il riepilogo. Annulla per tenere l’evento o conferma per eliminarlo. |
 | Domani alle 10 | Completa il titolo nella scheda prima di salvare. |
 
 Scrivi qualche parola e tocca **‹ Calendario**. Con **Oggi** torni alla data corrente, con **+** aggiungi al giorno selezionato. Tocca **Scrivi** per ritrovare la bozza. La scheda con **Annulla** e **Salva** è comune a tutti i flussi.
 
+## Tipi di impegno
+
+| Esempio | Tipo |
+| --- | --- |
+| Domani palestra alle 18 | Avviso, il tipo predefinito |
+| Imposta un reminder per dopodomani alle 17 con titolo fai esercizio | Promemoria, con titolo “Fai esercizio” |
+| Consegnare la relazione entro venerdì alle 16 | Scadenza |
+| Domani call con Marco alle 11 | Riunione |
+| Visita dal dentista mercoledì alle 9 | Appuntamento |
+| Lezione di logica martedì alle 14 | Studio |
+
+La categoria viene ricavata con regole locali anche senza Qwen. Un tipo esplicito ha la precedenza sugli indizi nel titolo. Nella scheda puoi cambiarlo con **Tipo**. La scelta si conserva su questo dispositivo e lascia intatti il titolo e le note di Calendario.
+
+Avviso, Promemoria e Scadenza sono eventi con un allarme di Calendario all’inizio. La ricezione dipende dalle impostazioni di notifica di Calendario. Gli allarmi esistenti vengono conservati. La demo usa solo la memoria e non invia notifiche. Non viene creata un’attività spuntabile in Promemoria Apple.
+
 ## Calendario Apple
 
-Lo schema **Agenda** usa EventKit. L’app chiede l’accesso completo quando serve. Mostra gli eventi dei calendari accessibili e crea nel calendario predefinito di iPhone. Un comando completo può salvare subito. Prima della prova imposta un calendario di test come predefinito. Le modifiche agli eventi esistenti riguardano il calendario di origine. Se l’account sincronizza gli eventi, anche queste modifiche si sincronizzano.
+Lo schema **Agenda** usa EventKit. L’app chiede l’accesso completo quando serve. Mostra gli eventi dei calendari accessibili e crea nel calendario predefinito di iPhone seguendo la preferenza di salvataggio. Prima della prova imposta un calendario di test come predefinito. Le modifiche agli eventi esistenti riguardano il calendario di origine. Se l’account sincronizza gli eventi, anche queste modifiche si sincronizzano.
 
 Lo schema Demo passa l’argomento di avvio `--demo` da Xcode. Se riapri l’app dall’icona, parti in modalità Calendario Apple. Controlla la scritta in alto prima di fare prove.
 
@@ -41,6 +76,8 @@ Lo schema Demo passa l’argomento di avvio `--demo` da Xcode. Se riapri l’app
 - [AgendaApp.swift](Agenda/AgendaApp.swift) seleziona l’archivio e mostra le viste.
 - [AgendaModel.swift](Agenda/Core/AgendaModel.swift) conserva la bozza, il giorno e lo stato delle operazioni.
 - [ItalianInterpreter.swift](Agenda/Core/ItalianInterpreter.swift) interpreta un comando e prepara la proposta.
+- [EventKind.swift](Agenda/Core/EventKind.swift) assegna il tipo e lo associa localmente all’identificatore.
+- [QwenClassifier.swift](Agenda/AI/QwenClassifier.swift) esegue il modello sul dispositivo. I [risultati sulle 200 frasi](docs/prove-interprete/README.md) confrontano le due modalità.
 - [AgendaService.swift](Agenda/Core/AgendaService.swift) verifica le scritture manuali e quelle dal testo. [EventKitStore.swift](Agenda/EventKitStore.swift) le applica a Calendario.
 - [AgendaTests.swift](AgendaTests/AgendaTests.swift) usa dati fittizi. Esegui i test in Xcode con **⌘U** oppure sul Mac con `swift test` dalla radice. Il pacchetto Swift serve solo ai test della logica.
 

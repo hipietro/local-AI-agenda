@@ -52,6 +52,7 @@ struct Event: Equatable, Identifiable {
     let title: String
     let start: Date
     let end: Date
+    var kind: EventKind = .notice
     var calendarName = ""
     var modified: Date?
     var allDay = false
@@ -64,6 +65,8 @@ struct Event: Equatable, Identifiable {
 
 struct Draft: Equatable {
     var title: String
+    var kindOverride: EventKind?
+    var kind: EventKind { kindOverride ?? .suggested(for: title) }
     var day: Date
     var start: ClockTime
     var endDay: Date
@@ -79,6 +82,7 @@ struct Draft: Equatable {
 
     init(_ event: Event, calendar: Calendar) {
         self.init(title: event.title, start: event.start, end: event.end, calendar: calendar)
+        kindOverride = event.kind
     }
 
     static func new(on day: Date, now: Date, calendar: Calendar) -> Draft {

@@ -1,6 +1,6 @@
 # Architettura proposta
 
-Decisioni preliminari per l’app iOS. Nessuna libreria AI è stata selezionata. Le [bozze per iPhone](interfaccia.md) descrivono il percorso utente. Per la prima prova di navigazione bastano dati in memoria. Le sezioni seguenti riguardano le integrazioni successive.
+Le [bozze per iPhone](interfaccia.md) descrivono il percorso utente. La prima integrazione usa Qwen3-0.6B tramite llama.cpp. Il modello è facoltativo e i [risultati del confronto](prove-interprete/README.md) motivano la conferma predefinita per Calendario Apple. La modalità di creazione immediata è configurabile separatamente per demo e calendario.
 
 ## Un solo percorso di scrittura
 
@@ -14,7 +14,9 @@ flowchart TD
     F --> C
     E -->|Sì| G["Verifica permessi, evento e conflitti"]
     G -->|Dubbio| F
-    G -->|Autorizzato| H["EventKit"]
+    G -->|Nuovo impegno e invio immediato attivo| H
+    G -->|Altri casi| K["Conferma utente"]
+    K --> H["EventKit"]
     H --> I["Aggiorna viste e riferimento locale"]
 ```
 
@@ -26,7 +28,15 @@ flowchart TD
 | Adattatore EventKit | Ricerca per intervallo o identificatore, salvataggio e rimozione | Calendario dedicato sul dispositivo |
 | Contesto locale | Riferimento all’ultimo elemento creato e preferenze | Riapertura, identificatore scaduto, eliminazione esterna |
 
-La gestione manuale non deve importare né inizializzare il motore linguistico. Le operazioni di inferenza si eseguono fuori dal thread dell’interfaccia. Se l’utente abbandona il prompt prima che il modello risponda, si annulla la richiesta e si scartano risultati tardivi.
+## Come viene scelto il comando
+
+1. Swift controlla la frase e risolve orari, date e verbi espliciti. Le richieste incomplete possono aprire la scheda. Se ci sono più date o un orario impossibile, il modello non interviene.
+2. Se l’azione resta implicita e l’IA è attiva, [QwenClassifier](../Agenda/AI/QwenClassifier.swift) confronta i punteggi per quattro token, `add`, `move`, `delete` e `ask`. Con meno di 0,3 punti di distanza tra i primi due chiede un chiarimento. È una soglia sperimentale, priva di una calibrazione probabilistica.
+3. Il modello riceve soltanto la frase. Swift ricava il riferimento dal testo originale e cerca gli eventi corrispondenti. L’utente sceglie in caso di omonimia. Le modifiche e le eliminazioni richiedono sempre la conferma. Al salvataggio il servizio rilegge l’evento e verifica di nuovo i conflitti.
+
+Il tipo viene determinato in Swift, a partire dalle indicazioni esplicite e poi dal titolo. Il tipo predefinito è Avviso. Le categorie sono associate in locale agli identificatori EventKit. Avvisi, scadenze e promemoria usano un allarme relativo all’inizio dell’evento.
+
+Il classificatore è un actor separato dalla UI. Carica i pesi alla prima richiesta, riusa le istruzioni iniziali e rimuove dalla sequenza i token dell’utente a ogni invio. Se si apre il calendario durante l’inferenza, la risposta viene scartata. Passando in background, disattivando l’IA o ricevendo un avviso di memoria, l’app rilascia il modello. Il calendario manuale funziona anche senza libreria o pesi.
 
 ## Esempio di modifica
 

@@ -18,7 +18,7 @@ extension Event {
         return start.label("HH:mm") + " – " + end.label(sameDay ? "HH:mm" : "d MMM, HH:mm")
     }
     var details: String { start.label("EEE d MMM yyyy") + " · " + timeLabel }
-    var summary: String { "\(title)\n\(details)" }
+    var summary: String { "\(title)\n\(kind.name) · \(details)" }
 }
 
 struct SolidButton: ButtonStyle {
@@ -76,9 +76,9 @@ struct EventRow: View {
             if includeTime {
                 Text(showDate ? event.details : event.timeLabel).font(.subheadline.monospacedDigit())
             }
-            if !event.calendarName.isEmpty {
-                Text(event.calendarName).font(.caption).foregroundStyle(.secondary)
-            }
+            Label(event.calendarName.isEmpty ? event.kind.name : "\(event.kind.name) · \(event.calendarName)",
+                  systemImage: event.kind.symbol)
+                .font(.caption).foregroundStyle(.secondary)
         }
     }
 }

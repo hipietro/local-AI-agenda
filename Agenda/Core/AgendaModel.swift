@@ -9,6 +9,7 @@ struct EditorSession: Identifiable {
     var hint: String?
     var conflicts: [Event] = []
     var confirmDelete = false
+    var awaitingSave = false
 }
 
 struct Receipt {
@@ -18,8 +19,13 @@ struct Receipt {
 
 @MainActor
 final class AgendaModel: ObservableObject {
-    @Published var text = ""
-    @Published var inCalendar = false
+    @Published var text = "" {
+        didSet { if text != oldValue { inference?.cancel() } }
+    }
+    @Published var inCalendar = false {
+        didSet { if inCalendar { inference?.cancel() } }
+    }
+    @Published private(set) var useAI: Bool
     @Published var editor: EditorSession?
     @Published private(set) var access: CalendarAccess
     @Published private(set) var busy = false
@@ -29,16 +35,34 @@ final class AgendaModel: ObservableObject {
     @Published private(set) var message: String?
     @Published private(set) var candidates: [Event] = []
     private var pending: Command?
+    private let classifier: (any IntentClassifier)?
+    private var inference: Task<AgendaIntent, Error>?
+    var hasAI: Bool { classifier != nil }
 
     let service: AgendaService
     let demo: Bool
     var calendar: Calendar { service.calendar }
 
-    init(store: AgendaStore, calendar: Calendar = .agenda, now: Date = .now) {
+    init(store: AgendaStore, calendar: Calendar = .agenda, now: Date = .now,
+         classifier: (any IntentClassifier)? = nil) {
+        self.classifier = classifier
+        useAI = classifier != nil
         service = AgendaService(store: store, calendar: calendar)
         demo = store is MemoryStore
         access = store.access
         selectedDay = service.calendar.startOfDay(for: now)
+    }
+
+    func setAI(_ enabled: Bool) {
+        guard !busy, hasAI else { return }
+        useAI = enabled
+        resetFeedback()
+        if !enabled { releaseAI() }
+    }
+
+    func releaseAI() {
+        inference?.cancel()
+        if let classifier { Task { await classifier.unload() } }
     }
 
     func select(_ day: Date) {
@@ -104,22 +128,39 @@ final class AgendaModel: ObservableObject {
         editor = EditorSession(draft: Draft(event, calendar: calendar), original: event)
     }
 
-    func submit(now: Date = .now) async {
+    private func interpret(_ input: String, now: Date) async throws -> Command {
+        let command = try ItalianInterpreter(calendar: calendar).parse(input, now: now)
+        guard command.implicitAction, useAI, let classifier else {
+            return try command.resolving(nil)
+        }
+        busy = true
+        defer { busy = false; inference = nil }
+        let task = Task { try await classifier.classify(input) }
+        inference = task
+        let intent = try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: { task.cancel() }
+        guard !task.isCancelled else { throw CancellationError() }
+        return try command.resolving(intent)
+    }
+
+    func submit(now: Date = .now, createImmediately: Bool = false) async {
         guard !busy, !inCalendar, editor == nil,
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         resetFeedback()
         let input = text
         do {
-            let command = try ItalianInterpreter(calendar: calendar).parse(input, now: now)
+            let command = try await interpret(input, now: now)
+            guard !Task.isCancelled, input == text, !inCalendar, editor == nil else { return }
             if service.store.access == .notDetermined || service.store.access == .writeOnly {
                 await requestAccess()
             }
-            guard input == text, !inCalendar else { return }
+            guard !Task.isCancelled, input == text, !inCalendar, editor == nil else { return }
             access = service.store.access
             guard access == .full else { throw AgendaError.access }
             switch command.action {
             case .create:
-                try apply(command, to: nil, now: now)
+                try apply(command, to: nil, now: now, createImmediately: createImmediately)
             case .move(let target), .delete(let target):
                 var events = try service.candidates(for: target, now: now)
                 if case .delete = command.action {
@@ -135,7 +176,10 @@ final class AgendaModel: ObservableObject {
                     message = "Quale evento intendi?"
                 }
             }
+        } catch is CancellationError {
+            return
         } catch {
+            guard !Task.isCancelled, input == text, !inCalendar else { return }
             message = error.localizedDescription
         }
     }
@@ -149,7 +193,7 @@ final class AgendaModel: ObservableObject {
         }
     }
 
-    private func apply(_ command: Command, to event: Event?, now: Date) throws {
+    private func apply(_ command: Command, to event: Event?, now: Date, createImmediately: Bool = false) throws {
         if let event {
             if event.readOnlyReason != nil {
                 open(event)
@@ -166,6 +210,20 @@ final class AgendaModel: ObservableObject {
         var session = EditorSession(draft: proposal.draft, original: event, fromPrompt: true)
         if proposal.needsReview {
             session.hint = proposal.hint ?? "Controlla i dati e completa i campi mancanti prima di salvare."
+            editor = session
+            return
+        }
+        // Only a new, complete event can skip the review sheet.
+        if !createImmediately || event != nil {
+            do {
+                session.conflicts = try service.check(proposal.draft, replacing: event).overlaps
+                session.awaitingSave = session.conflicts.isEmpty
+                if session.awaitingSave {
+                    session.hint = "Controlla i dati e tocca Salva per confermare."
+                }
+            } catch {
+                session.hint = error.localizedDescription
+            }
             editor = session
             return
         }

@@ -12,11 +12,34 @@ struct Command {
         case delete(Target)
     }
 
-    let action: Action
+    var action: Action
     let day: Date?
     let weekday: Bool
     let start: ClockTime?
     let end: ClockTime?
+    var implicitAction = false
+    var kindOverride: EventKind?
+
+    // The model can select an operation, never supply a title, an ID or a date.
+    func resolving(_ intent: AgendaIntent?) throws -> Command {
+        guard implicitAction, case .create(var title) = action else { return self }
+        var result = self
+        switch intent {
+        case .clarify:
+            throw AgendaError.unclearCommand
+        case .move, .delete:
+            guard intent != .delete || end == nil else { throw AgendaError.unclearCommand }
+            // Require an explicit target after the request, e.g. "rinviami la visita".
+            guard title.take(#"^.+?\s+(?:(?:il|la|lo)\s+|l')"#) != nil,
+                  !title.isEmpty else { throw AgendaError.unclearCommand }
+            let target: Target = title.lowercased() == "ultimo evento" ? .last : .title(title)
+            result.action = intent == .move ? .move(target) : .delete(target)
+        case .create, nil:
+            let request = #"^(?:mi|puoi|potresti|vorrei|togli\w*|leva\w*|via|spost\w*|modific\w*|rinvi\w*|rimand\w*|anticip\w*|posticip\w*|cambi\w*|elimin\w*|cancell\w*|rimuov\w*|annull\w*|porta (?:la|il|lo|l')|fammi vedere|sospendi)\b"#
+            guard !title.matches(request) else { throw AgendaError.unclearCommand }
+        }
+        return result
+    }
 
     struct Proposal {
         var draft: Draft
@@ -31,6 +54,7 @@ struct Command {
         case .create(let title):
             draft = .new(on: day ?? now, now: now, calendar: calendar)
             draft.title = title
+            draft.kindOverride = kindOverride
             review = title.isEmpty || day == nil || start == nil
         case .move(let target):
             guard let event else { throw AgendaError.missing }
@@ -50,6 +74,8 @@ struct Command {
             draft.changeDay(to: nextWeek, calendar: calendar)
             from = try draft.start.resolve(on: nextWeek, in: calendar)
             hint = "L’orario di oggi è già passato. Intendevi lo stesso giorno della prossima settimana? Controlla la data prima di salvare."
+        } else if event == nil, day != nil, start != nil, from < now {
+            hint = "L’orario è già passato. Controlla giorno e ora prima di salvare."
         }
         if let end {
             draft.end = end
@@ -77,34 +103,46 @@ struct ItalianInterpreter {
                           "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
     func parse(_ input: String, now: Date) throws -> Command {
-        guard input.count <= 300 else { throw AgendaError.unclearCommand }
+        guard input.utf8.count <= 1200, input.count <= 300 else { throw AgendaError.unclearCommand }
         var text = input.replacingOccurrences(of: "’", with: "'")
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        let verb = text.take(#"^(?:sposta|modifica|rimanda|elimina|cancella|rimuovi|annulla|aggiungi|crea|segna|inserisci)\b"#)?.lowercased() ?? ""
-        let move = ["sposta", "modifica", "rimanda"].contains(verb)
+        let verb = text.take(#"^(?:sposta|modifica|rimanda|anticipa|posticipa|elimina|cancella|rimuovi|annulla|aggiungi|crea|segna|inserisci|imposta)(?:mi)?\b"#)?
+            .lowercased().replacingOccurrences(of: "mi$", with: "", options: .regularExpression) ?? ""
+        let move = ["sposta", "modifica", "rimanda", "anticipa", "posticipa"].contains(verb)
         let delete = ["elimina", "cancella", "rimuovi", "annulla"].contains(verb)
 
-        let datePattern = #"\b(?:(?:per|a|il|di)\s+)?(?:oggi|domani|dopodomani|luned[ìi]|marted[ìi]|mercoled[ìi]|gioved[ìi]|venerd[ìi]|sabato|domenica|\d{1,2}/\d{1,2}(?:/\d{4})?|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?: \d{4})?)\b"#
+        let datePattern = #"\b(?:(?:entro il|entro|per il|per|a|al|il|del|di)\s+)?(?:oggi|domani|dopodomani|luned[ìi]|marted[ìi]|mercoled[ìi]|gioved[ìi]|venerd[ìi]|sabato|domenica|\d{1,2}/\d{1,2}(?:/\d{4})?|\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?: \d{4})?)\b"#
         var dateText = text.take(datePattern) ?? ""
-        _ = dateText.take(#"^(?:per|a|il|di)\s+"#)
+        let dueDay = dateText.lowercased().hasPrefix("entro ")
+        _ = dateText.take(#"^(?:entro il|entro|per il|per|a|al|il|del|di)\s+"#)
         let (day, weekday) = try resolveDay(dateText, now: now)
 
-        let timePattern = #"\b(?:dalle|alle|ore|all'|dall')\s*\d{1,2}(?:[:.]\d{2})?(?:\s*(?:alle|all'|[-–])\s*\d{1,2}(?:[:.]\d{2})?)?\b"#
+        let timePattern = #"\b(?:dalle|alle|ore|all'|dall'|entro le|entro l')\s*\d{1,2}(?:[:.]\d{2})?(?:\s*(?:alle|all'|[-–])\s*\d{1,2}(?:[:.]\d{2})?)?\b"#
         let timeText = text.take(timePattern) ?? ""
         let times = try timeText.split { !$0.isNumber && $0 != ":" && $0 != "." }.map(parseTime)
         if timeText.lowercased().hasPrefix("dall") && times.count != 2 { throw AgendaError.unclearCommand }
+        if times.count == 2 && !timeText.lowercased().hasPrefix("dall") && !timeText.matches("[-–]") {
+            throw AgendaError.unclearCommand
+        }
         if delete && times.count > 1 { throw AgendaError.unclearCommand }
+        let deadline = dueDay || timeText.lowercased().hasPrefix("entro ")
+        guard !deadline || (!move && !delete && times.count <= 1) else { throw AgendaError.unclearCommand }
+
+        text = text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
+            .trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ",. ")))
+        let kind = move || delete ? nil : creationKind(in: &text, deadline: deadline)
 
         // Do not turn dangling instructions, multiple dates or a second activity into a title.
         let ambiguousTime = #"\b(?:alle|dalle|ore|ogni|prossim[oa]|settimana|tra|fra|minuti|ora|mezz[oa]|fino|ieri|mattina|sera|pomeriggio|stanotte|mezzogiorno|mezzanotte|am|pm)\b|[\d/;?!:]"#
         let otherInstruction = #"\b(?:poi|oppure|anche|e|o|anziché|non|sposta|elimina|cancella|modifica|rimanda|rimuovi|annulla|ripeti|rinomina|cambia|anticipa|posticipa|cerca|mostra|quando|quali)\b"#
-        guard !text.matches(datePattern), !text.matches(ambiguousTime), !text.matches(otherInstruction) else {
+        let uncertainty = #"\b(?:forse|se|circa|verso|eventualmente|probabilmente|magari|qualcosa|cosa|sono libero|ho impegni|anzi|meglio|intorno|più o meno|potrei|indicativamente|da confermare|saltat[oa]|annullat[oa]|volevo dire|correggi|verifica disponibilità|che impegni|fammi vedere|sospendi)\b"#
+        let unsupported = #"\b(?:entro|mezzoretta|settimane|settimanale|giornalier[oa]|mensile|annual[ei]|tutt[ie] (?:i|le)|prima di|dopo le)\b"#
+        guard !text.matches(datePattern), !text.matches(ambiguousTime),
+              !text.matches(otherInstruction), !text.matches(uncertainty), !text.matches(unsupported) else {
             throw AgendaError.unclearCommand
         }
 
-        text = text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
-            .trimmingCharacters(in: CharacterSet.whitespaces.union(CharacterSet(charactersIn: ",. ")))
         let action: Command.Action
         if move || delete {
             _ = text.take(#"^(?:(?:il |l')?evento\s+)?(?:(?:il|la|lo|un|una)\s+|l')"#)
@@ -113,13 +151,36 @@ struct ItalianInterpreter {
             let target: Target = text.lowercased() == "ultimo evento" ? .last : .title(text)
             action = move ? .move(target) : .delete(target)
         } else {
-            _ = text.take(#"^(?:un )?evento\s+"#)
-            guard day != nil || !times.isEmpty || !verb.isEmpty else { throw AgendaError.unclearCommand }
+            guard day != nil || !times.isEmpty || !verb.isEmpty || kind != nil else { throw AgendaError.unclearCommand }
             let title = text.prefix(1).uppercased() + text.dropFirst()
             action = .create(title)
         }
         return Command(action: action, day: day, weekday: weekday,
-                       start: times.first, end: times.count == 2 ? times[1] : nil)
+                       start: times.first, end: times.count == 2 ? times[1] : nil,
+                       implicitAction: verb.isEmpty && kind == nil && !text.isEmpty, kindOverride: kind)
+    }
+
+    // Remove command words only. Keep meaningful nouns such as "riunione" in the title.
+    private func creationKind(in text: inout String, deadline: Bool) -> EventKind? {
+        _ = text.take(#"^(?:un )?evento\b"#)
+        var kind: EventKind?
+        if text.take(#"^(?:(?:un )?(?:reminder|promemoria)|ricordami|rammentami|avvisami)\b"#) != nil {
+            kind = .reminder
+        } else if text.take(#"^(?:una )?(?:scadenza|deadline)\b"#) != nil {
+            kind = .deadline
+        } else if text.take(#"^(?:un )?avviso\b"#) != nil {
+            kind = .notice
+        } else if text.take(#"^(?:una )?riunione(?=\s*(?::|con (?:il )?titolo\b))"#) != nil {
+            kind = .meeting
+        } else if text.take(#"^(?:un )?appuntamento(?=\s*(?::|con (?:il )?titolo\b))"#) != nil {
+            kind = .appointment
+        }
+        if kind != nil {
+            _ = text.take(#"^(?:di|per)\s+"#)
+            _ = text.take(#"^:"#)
+        }
+        _ = text.take(#"^(?:con (?:il )?titolo|dal titolo|titolo)\b\s*:?"#)
+        return kind ?? (deadline ? .deadline : nil)
     }
 
     private func parseTime(_ token: Substring) throws -> ClockTime {

@@ -11,7 +11,13 @@ struct AgendaApp: App {
     init() {
         let demo = ProcessInfo.processInfo.arguments.contains("--demo")
         let store: AgendaStore = demo ? MemoryStore() : EventKitStore()
-        _model = StateObject(wrappedValue: AgendaModel(store: store))
+        var classifier: (any IntentClassifier)?
+        #if canImport(llama)
+        if let file = Bundle.main.url(forResource: "Qwen3-0.6B-Q8_0", withExtension: "gguf", subdirectory: "Models") {
+            classifier = QwenClassifier(file: file)
+        }
+        #endif
+        _model = StateObject(wrappedValue: AgendaModel(store: store, classifier: classifier))
     }
 
     var body: some Scene {
@@ -43,6 +49,10 @@ struct AgendaApp: App {
             .tint(.primary)
             .onChange(of: phase) { _, value in
                 if value == .active { model.refresh() }
+                if value == .background { model.releaseAI() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                model.releaseAI()
             }
             .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)
                 .debounce(for: .milliseconds(200), scheduler: RunLoop.main)) { _ in

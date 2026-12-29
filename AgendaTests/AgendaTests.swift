@@ -181,14 +181,14 @@ extension AgendaTests {
     func testNoDoubleSubmissionAndDeleteWaitsForConfirmation() async throws {
         let model = AgendaModel(store: store, calendar: calendar, now: now)
         model.text = "Domani palestra dalle 18 alle 19"
-        await model.submit(now: now)
-        await model.submit(now: now)
+        await model.submit(now: now, createImmediately: true)
+        await model.submit(now: now, createImmediately: true)
         let event = try XCTUnwrap(model.receipt?.event)
         XCTAssertEqual(store.records, [event])
         XCTAssertTrue(model.text.isEmpty)
         XCTAssertEqual(model.selectedDay, date(22, 0))
         model.text = "Elimina l’ultimo evento"
-        await model.submit(now: now)
+        await model.submit(now: now, createImmediately: true)
         XCTAssertEqual(model.editor?.confirmDelete, true)
         XCTAssertEqual(model.editor?.original, event)
         model.editor = nil
@@ -241,7 +241,7 @@ extension AgendaTests {
     func testMovingDayReloadsListsAndReceipt() async throws {
         let model = AgendaModel(store: store, calendar: calendar, now: now)
         model.text = "Domani palestra alle 15"
-        await model.submit(now: now)
+        await model.submit(now: now, createImmediately: true)
         let old = try XCTUnwrap(model.receipt?.event)
         model.inCalendar = true
         model.refresh()
@@ -258,5 +258,263 @@ extension AgendaTests {
         model.refresh()
         XCTAssertNil(model.receipt)
         XCTAssertEqual(model.byDay[date(23, 0)], [])
+    }
+}
+
+private struct FixedClassifier: IntentClassifier {
+    let answer: AgendaIntent?
+    func classify(_ text: String) async throws -> AgendaIntent {
+        guard let answer else { throw ClassifierError.unavailable }
+        return answer
+    }
+    func unload() async {}
+}
+
+private actor DelayedClassifier: IntentClassifier {
+    private var completion: CheckedContinuation<AgendaIntent, Never>?
+    private var started: CheckedContinuation<Void, Never>?
+
+    func classify(_ text: String) async throws -> AgendaIntent {
+        await withCheckedContinuation {
+            completion = $0
+            started?.resume()
+            started = nil
+        }
+    }
+
+    func waitForStart() async {
+        if completion == nil {
+            await withCheckedContinuation { started = $0 }
+        }
+    }
+
+    func finish() {
+        completion?.resume(returning: .create)
+        completion = nil
+    }
+    func unload() async {}
+}
+
+extension AgendaTests {
+    @MainActor
+    func testIntentProtectionWithRulesOnly() async throws {
+        let lesson = try service.save(draft(day: 22))
+        let model = AgendaModel(store: store, calendar: calendar, now: now)
+        for text in ["Forse domani palestra alle 18", "Se riesco domani dentista alle 9",
+                     "Ho qualcosa domani alle 12", "Domani cena alle 20 circa",
+                     "Domani prova alle 16 alle 18", "Spostala a venerdì alle 19",
+                     "Togli la lezione di domani alle 15"] {
+            model.text = text
+            await model.submit(now: now)
+            XCTAssertEqual(model.text, text)
+            XCTAssertNotNil(model.message, text)
+            XCTAssertNil(model.editor, text)
+            XCTAssertEqual(store.records, [lesson])
+        }
+        model.text = "Spostami la lezione a venerdì alle 15"
+        await model.submit(now: now)
+        XCTAssertEqual(model.editor?.original, lesson)
+        XCTAssertEqual(model.editor?.draft.day, date(25, 0))
+        XCTAssertEqual(store.records, [lesson])
+        XCTAssertEqual(try parse("Segna corso per il 28 dicembre alle 15").action, .create("Corso"))
+    }
+
+    @MainActor
+    func testAIProposalDoesNotWriteAndRechecksConflictsOnSave() async throws {
+        let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: FixedClassifier(answer: .create))
+        model.text = "Domani palestra dalle 18 alle 19"
+        await model.submit(now: now)
+        let preview = try XCTUnwrap(model.editor)
+        XCTAssertTrue(preview.awaitingSave)
+        XCTAssertEqual(preview.draft.title, "Palestra")
+        XCTAssertTrue(store.records.isEmpty)
+        let other = try service.save(draft(day: 22, at: 18))
+        XCTAssertThrowsError(try model.service.save(preview.draft)) {
+            XCTAssertEqual($0 as? AgendaError, .conflict([other]))
+        }
+        model.editor = nil
+        await model.submit(now: now)
+        XCTAssertEqual(model.editor?.conflicts, [other])
+        XCTAssertEqual(store.records, [other])
+    }
+
+    @MainActor
+    func testAIActionOnlyUsesExplicitTarget() async throws {
+        let lesson = try service.save(draft(day: 22))
+        for intent in [AgendaIntent.move, .delete] {
+            let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: FixedClassifier(answer: intent))
+            model.text = "Domani palestra alle 18"
+            await model.submit(now: now)
+            XCTAssertNil(model.editor)
+            XCTAssertNotNil(model.message)
+            model.text = intent == .move ? "Puoi rinviare la lezione a venerdì alle 16" : "Togli la lezione di domani"
+            await model.submit(now: now)
+            XCTAssertEqual(model.editor?.original, lesson)
+            XCTAssertEqual(model.editor?.confirmDelete, intent == .delete)
+            XCTAssertEqual(model.editor?.draft.day, date(intent == .move ? 25 : 22, 0))
+            XCTAssertEqual(store.records, [lesson])
+        }
+    }
+
+    @MainActor
+    func testAIAbstentionAndFailureKeepTextAndManualMode() async throws {
+        for answer in [AgendaIntent.clarify, nil] {
+            let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: FixedClassifier(answer: answer))
+            model.text = "Domani corsa alle 15"
+            await model.submit(now: now)
+            XCTAssertNotNil(model.message)
+            XCTAssertFalse(model.busy)
+            XCTAssertEqual(model.text, "Domani corsa alle 15")
+            XCTAssertNil(model.editor)
+            model.addManually(fromText: true)
+            XCTAssertEqual(model.editor?.draft.title, model.text)
+            XCTAssertTrue(store.records.isEmpty)
+        }
+    }
+
+    @MainActor
+    func testNoAIOverrideOfExplicitCommandsOrInvalidDates() async throws {
+        let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: FixedClassifier(answer: .delete))
+        model.text = "Riunione il 31/02 alle 14"
+        await model.submit(now: now)
+        XCTAssertEqual(model.message, AgendaError.invalidDay.localizedDescription)
+        model.text = "Crea palestra domani alle 18"
+        await model.submit(now: now)
+        XCTAssertEqual(model.editor?.draft.title, "Palestra")
+        XCTAssertTrue(store.records.isEmpty)
+        model.editor = nil
+        model.setAI(false)
+        await model.submit(now: now)
+        XCTAssertTrue(store.records.isEmpty)
+        let preview = try XCTUnwrap(model.editor)
+        XCTAssertTrue(preview.awaitingSave)
+        let event = try model.service.save(preview.draft)
+        model.finish(saved: event, session: preview)
+        XCTAssertEqual(model.receipt?.event, event)
+        XCTAssertEqual(store.records.map(\.title), ["Palestra"])
+    }
+
+    @MainActor
+    func testDiscardLateInferenceOnCalendarRoundTrip() async {
+        let classifier = DelayedClassifier()
+        let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: classifier)
+        model.text = "Domani corsa alle 15"
+        let submission = Task { await model.submit(now: now) }
+        await classifier.waitForStart()
+        XCTAssertTrue(model.busy)
+        await model.submit(now: now)
+        model.inCalendar = true
+        model.inCalendar = false
+        await classifier.finish()
+        await submission.value
+        XCTAssertFalse(model.busy)
+        XCTAssertNil(model.editor)
+        XCTAssertNil(model.message)
+        XCTAssertEqual(model.text, "Domani corsa alle 15")
+        XCTAssertTrue(store.records.isEmpty)
+    }
+}
+
+extension AgendaTests {
+    func testCategoryAndTitleExtraction() throws {
+        let cases: [(String, String, EventKind)] = [
+            ("Imposta un reminder per dopodomani alle 17 con titolo fai esercizio", "Fai esercizio", .reminder),
+            ("Domani alle 9 ricordami di chiamare Luca", "Chiamare Luca", .reminder),
+            ("Promemoria: spesa domani alle 16", "Spesa", .reminder),
+            ("Un avviso domani alle 10 per la riunione", "La riunione", .notice),
+            ("Aggiungi una scadenza per il 28 dicembre alle 17 con titolo relazione", "Relazione", .deadline),
+            ("Consegnare la relazione entro venerdì alle 16", "Consegnare la relazione", .deadline),
+            ("Pagare la bolletta domani entro le 17", "Pagare la bolletta", .deadline),
+            ("Scadenza: iscrizione venerdì alle 10", "Iscrizione", .deadline),
+            ("Venerdì riunione di progetto alle 15", "Riunione di progetto", .meeting),
+            ("Crea una riunione con titolo Progetto domani alle 15", "Progetto", .meeting),
+            ("Visita oculistica il 26 dicembre alle 10", "Visita oculistica", .appointment),
+            ("Esame di logica domani alle 12", "Esame di logica", .study),
+            ("Domani palestra alle 15", "Palestra", .notice)
+        ]
+        for (text, title, kind) in cases {
+            let result = try parse(text).proposal(now: now, calendar: calendar)
+            XCTAssertEqual(result.draft.title, title, text)
+            XCTAssertEqual(result.draft.kind, kind, text)
+            XCTAssertFalse(result.needsReview, text)
+        }
+    }
+
+    @MainActor
+    func testReminderCanBeCreatedInOneSubmissionWithOrWithoutAI() async throws {
+        let prompt = "imposta un reminder per dopodomani alle 17 con titolo fai esercizio"
+        for classifier: FixedClassifier? in [nil, FixedClassifier(answer: nil)] {
+            let memory = MemoryStore()
+            let model = AgendaModel(store: memory, calendar: calendar, now: now, classifier: classifier)
+            model.text = prompt
+            await model.submit(now: now, createImmediately: true)
+            let saved = try XCTUnwrap(model.receipt?.event)
+            XCTAssertEqual(saved.kind, .reminder)
+            XCTAssertEqual(saved.title, "Fai esercizio")
+            XCTAssertEqual(saved.start, date(23, 17))
+            XCTAssertEqual(memory.records, [saved])
+            XCTAssertNil(model.editor)
+            XCTAssertEqual(model.text, "")
+        }
+    }
+
+    @MainActor
+    func testOnlyNewCompleteEventsCanSkipReview() async throws {
+        let model = AgendaModel(store: store, calendar: calendar, now: now, classifier: FixedClassifier(answer: .create))
+        model.text = "Domani dentista alle 14"
+        await model.submit(now: now)
+        XCTAssertEqual(model.editor?.draft.kind, .appointment)
+        XCTAssertTrue(store.records.isEmpty)
+        model.editor = nil
+        await model.submit(now: now, createImmediately: true)
+        let saved = try XCTUnwrap(model.receipt?.event)
+        XCTAssertEqual(saved.kind, .appointment)
+
+        for text in ["Oggi palestra alle 10", "Promemoria domani alle 12", "Ricordami la spesa per venerdì",
+                     "Scadenza bolletta", "Sposta l'ultimo evento a sabato alle 10", "Cancella l'ultimo evento",
+                     "Domani call alle 14", "Domani piano alle 9 da confermare", "Domani yoga alle 8 ogni settimana",
+                     "Forse domani palestra alle 18", "Domani alle 9, correggi in palestra", "Cosa ho domani alle 14?"] {
+            model.text = text
+            await model.submit(now: now, createImmediately: true)
+            XCTAssertEqual(store.records, [saved], text)
+            XCTAssertEqual(model.text, text)
+            XCTAssertTrue(model.message != nil || model.editor != nil, text)
+            if text == "Domani call alle 14" { XCTAssertEqual(model.editor?.conflicts, [saved]) }
+            model.editor = nil
+        }
+    }
+
+    @MainActor
+    func testManualKindChangeSurvivesMoveAndReopening() async throws {
+        var manual = draft("Esame", day: 22)
+        XCTAssertEqual(manual.kind, .study)
+        manual.kindOverride = .deadline
+        let event = try service.save(manual)
+        XCTAssertEqual(event.kind, .deadline)
+        let model = AgendaModel(store: store, calendar: calendar, now: now)
+        model.text = "Sposta l’ultimo evento a venerdì alle 13"
+        await model.submit(now: now, createImmediately: true)
+        let preview = try XCTUnwrap(model.editor)
+        XCTAssertEqual(preview.draft.kind, .deadline)
+        XCTAssertEqual(store.records, [event])
+        let moved = try service.save(preview.draft, replacing: event)
+        model.open(moved)
+        XCTAssertEqual(model.editor?.draft.kind, .deadline)
+        model.editor?.draft.kindOverride = nil
+        XCTAssertEqual(model.editor?.draft.kind, .study)
+    }
+
+    func testLocalCategoryMigrationAndRemoval() throws {
+        let suite = "test.agenda." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let kinds = EventKinds(defaults: defaults)
+        kinds.save(.reminder, id: "original", replacing: nil)
+        XCTAssertEqual(EventKinds(defaults: defaults).kind(for: "original", title: "Visita"), .reminder)
+        kinds.save(.deadline, id: "new", replacing: "original")
+        XCTAssertEqual(kinds.kind(for: "original", title: "Visita"), .appointment)
+        XCTAssertEqual(kinds.kind(for: "new", title: "Prova"), .deadline)
+        kinds.remove("new")
+        XCTAssertEqual(kinds.kind(for: "new", title: "Prova"), .notice)
     }
 }

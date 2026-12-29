@@ -125,6 +125,26 @@ struct EventEditor: View {
                 .focused($editingTitle)
                 .accessibilityIdentifier("title")
                 .padding(.bottom, 6)
+            HStack {
+                Label("Tipo", systemImage: draft.kind.symbol)
+                Spacer()
+                Picker("Tipo", selection: $session.draft.kindOverride) {
+                    Text("Automatico · \(EventKind.suggested(for: draft.title).name)")
+                        .tag(EventKind?.none)
+                    ForEach(EventKind.allCases, id: \.self) { kind in
+                        Label(kind.name, systemImage: kind.symbol).tag(Optional(kind))
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel("Tipo di impegno")
+                .accessibilityIdentifier("kind")
+            }
+            .frame(minHeight: 44)
+            if draft.kind.alertsAtStart && original?.kind != draft.kind {
+                Text(model.demo ? "In demo non vengono inviate notifiche." : "Avviso di Calendario all’inizio dell’evento.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            Divider()
             DatePicker("Giorno", selection: Binding(get: { draft.day }, set: {
                 session.draft.changeDay(to: $0, calendar: calendar)
             }), displayedComponents: .date)

@@ -11,7 +11,7 @@ protocol AgendaStore: AnyObject {
     var lastCreatedID: String? { get set }
     func events(in range: DateInterval) -> [Event]
     func event(id: String) -> Event?
-    func save(title: String, interval: DateInterval, replacing original: Event?) throws -> Event
+    func save(title: String, kind: EventKind, interval: DateInterval, replacing original: Event?) throws -> Event
     func delete(_ event: Event) throws
 }
 
@@ -48,8 +48,7 @@ struct AgendaService {
         guard current.readOnlyReason == nil else { throw AgendaError.readOnly }
     }
 
-    // Only the exact conflicts shown to the user may be accepted.
-    func save(_ draft: Draft, replacing original: Event? = nil, accepting conflicts: [Event] = []) throws -> Event {
+    func check(_ draft: Draft, replacing original: Event?) throws -> (interval: DateInterval, overlaps: [Event]) {
         let title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { throw AgendaError.emptyTitle }
         let interval = try draft.interval(in: calendar)
@@ -62,10 +61,17 @@ struct AgendaService {
         let overlaps = store.events(in: interval).filter {
             $0.id != original?.id && $0.overlaps(interval)
         }.sorted { $0.start < $1.start }
+        return (interval, overlaps)
+    }
+
+    // Revalidate at save time. Only the exact conflicts shown may be accepted.
+    func save(_ draft: Draft, replacing original: Event? = nil, accepting conflicts: [Event] = []) throws -> Event {
+        let (interval, overlaps) = try check(draft, replacing: original)
         if overlaps.contains(where: { !conflicts.contains($0) }) {
             throw AgendaError.conflict(overlaps)
         }
-        let event = try store.save(title: title, interval: interval, replacing: original)
+        let event = try store.save(title: draft.title.trimmingCharacters(in: .whitespacesAndNewlines),
+                                   kind: draft.kind, interval: interval, replacing: original)
         if original == nil || store.lastCreatedID == original?.id {
             store.lastCreatedID = event.id
         }
@@ -94,9 +100,9 @@ final class MemoryStore: AgendaStore {
         records.first { $0.id == id }
     }
 
-    func save(title: String, interval: DateInterval, replacing original: Event?) throws -> Event {
+    func save(title: String, kind: EventKind, interval: DateInterval, replacing original: Event?) throws -> Event {
         let event = Event(id: original?.id ?? UUID().uuidString, title: title,
-                          start: interval.start, end: interval.end, calendarName: destination ?? "")
+                          start: interval.start, end: interval.end, kind: kind, calendarName: destination ?? "")
         records.removeAll { $0.id == event.id }
         records.append(event)
         return event

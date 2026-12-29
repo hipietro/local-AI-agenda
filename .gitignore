@@ -4,3 +4,8 @@
 DerivedData/
 xcuserdata/
 *.xcuserstate
+
+# Local inference dependencies prepared by scripts/prepara-ia.sh
+/Vendor/
+*.gguf
+/Signing.local.xcconfig

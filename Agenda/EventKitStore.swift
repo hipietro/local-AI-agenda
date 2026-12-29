@@ -4,6 +4,7 @@ import Foundation
 final class EventKitStore: AgendaStore {
     private let database = EKEventStore()
     private let referenceKey = "lastCreatedEventID"
+    private let kinds = EventKinds(defaults: .standard)
 
     var access: CalendarAccess {
         switch EKEventStore.authorizationStatus(for: .event) {
@@ -60,7 +61,8 @@ final class EventKitStore: AgendaStore {
         } else {
             reason = nil
         }
-        return Event(id: id, title: item.title ?? "Senza titolo", start: start, end: end,
+        let title = item.title ?? "Senza titolo"
+        return Event(id: id, title: title, start: start, end: end, kind: kinds.kind(for: id, title: title),
                      calendarName: calendar.title, modified: item.lastModifiedDate,
                      allDay: item.isAllDay, readOnlyReason: reason)
     }
@@ -74,7 +76,7 @@ final class EventKitStore: AgendaStore {
         return item
     }
 
-    func save(title: String, interval: DateInterval, replacing original: Event?) throws -> Event {
+    func save(title: String, kind: EventKind, interval: DateInterval, replacing original: Event?) throws -> Event {
         let item: EKEvent
         if let original {
             item = try editable(original)
@@ -88,18 +90,26 @@ final class EventKitStore: AgendaStore {
         item.title = title
         item.startDate = interval.start
         item.endDate = interval.end
+        // Never replace existing alarms, including ones set outside Agenda.
+        if kind.alertsAtStart, original?.kind != kind,
+           item.alarms?.contains(where: { $0.absoluteDate == nil && $0.relativeOffset == 0 }) != true {
+            item.addAlarm(EKAlarm(relativeOffset: 0))
+        }
         do {
             try database.save(item, span: .thisEvent, commit: true)
         } catch {
             database.reset()
             throw error
         }
-        guard let saved = snapshot(item) else { throw AgendaError.missing }
+        guard var saved = snapshot(item) else { throw AgendaError.missing }
+        kinds.save(kind, id: saved.id, replacing: original?.id)
+        saved.kind = kind
         return saved
     }
 
     func delete(_ event: Event) throws {
         let item = try editable(event)
         try database.remove(item, span: .thisEvent, commit: true)
+        kinds.remove(event.id)
     }
 }

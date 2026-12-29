@@ -2,8 +2,16 @@ import SwiftUI
 
 struct WriteScreen: View {
     @ObservedObject var model: AgendaModel
-    @FocusState private var focused: Bool
+    @State private var focused = false
+    @AppStorage private var createImmediately: Bool
     @Environment(\.dynamicTypeSize) private var size
+
+    init(model: AgendaModel) {
+        self.model = model
+        // Enabling one-tap creation in the demo must not change a real calendar.
+        _createImmediately = AppStorage(wrappedValue: model.demo,
+                                        model.demo ? "createOnSubmit.demo" : "createOnSubmit.calendar")
+    }
 
     private var input: Binding<String> {
         Binding(get: { model.text }, set: {
@@ -37,10 +45,27 @@ struct WriteScreen: View {
             Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("Scrivi")
-                        .font(.largeTitle.bold())
-                        .accessibilityAddTraits(.isHeader)
+                    let heading = size.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading))
+                        : AnyLayout(HStackLayout())
+                    heading {
+                        Text("Scrivi")
+                            .font(.largeTitle.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        if !size.isAccessibilitySize { Spacer() }
+                        if model.hasAI { interpreterMenu }
+                    }
                     composer
+                    Toggle(isOn: $createImmediately) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Salva all’invio").font(.body.weight(.medium))
+                            Text("Solo nuovi impegni con titolo, giorno e ora, senza sovrapposizioni.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    .tint(Color(uiColor: .darkGray))
+                    .disabled(model.busy)
+                    .accessibilityIdentifier("createOnSubmit")
                     feedback
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -53,17 +78,37 @@ struct WriteScreen: View {
         .onAppear { focused = true }
     }
 
+    private var interpreterMenu: some View {
+        Menu {
+            Picker("Interprete", selection: Binding(get: { model.useAI }, set: model.setAI)) {
+                Text("IA locale · Qwen3").tag(true)
+                Text("Solo regole").tag(false)
+            }
+        } label: {
+            HStack(spacing: 5) {
+                Text(model.useAI ? "IA locale" : "Solo regole")
+                Image(systemName: "chevron.down").font(.caption.bold())
+            }
+            .font(.subheadline.weight(.medium))
+            .frame(minHeight: 44)
+        }
+        .disabled(model.busy)
+        .accessibilityIdentifier("interpreter")
+    }
+
     private var composer: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TextField("Domani palestra dalle 18 alle 19", text: input, axis: .vertical)
-                .focused($focused)
-                .font(.title3)
-                .lineLimit(3...6)
-                .submitLabel(.send)
-                .onSubmit(submit)
-                .accessibilityLabel("Scrivi un impegno")
-                .accessibilityIdentifier("prompt")
+            PromptField(text: input, focused: $focused, submit: submit)
                 .disabled(model.busy)
+                .overlay(alignment: .topLeading) {
+                    if model.text.isEmpty {
+                        Text("Domani palestra dalle 18 alle 19")
+                            .font(.title3)
+                            .foregroundStyle(.tertiary)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
             ViewThatFits(in: .horizontal) {
                 HStack {
                     examples
@@ -87,6 +132,9 @@ struct WriteScreen: View {
     private var examples: some View {
         Menu {
             ForEach(["Domani palestra dalle 18 alle 19", "Venerdì riunione alle 15:30",
+                     "Ricordami di chiamare Luca domani alle 10",
+                     "Consegnare la relazione entro venerdì alle 16",
+                     "Imposta un reminder per dopodomani alle 17 con titolo fai esercizio",
                      "Sposta l’ultimo evento a domani alle 15", "Elimina l’ultimo evento"], id: \.self) { example in
                 Button(example) {
                     input.wrappedValue = example
@@ -101,18 +149,24 @@ struct WriteScreen: View {
             .font(.subheadline.weight(.medium))
             .frame(minHeight: 44)
         }
+        .disabled(model.busy)
     }
 
     private func submit() {
         guard !model.busy, !model.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         focused = false
-        Task { await model.submit() }
+        let immediate = createImmediately
+        Task {
+            await model.submit(createImmediately: immediate)
+            if model.text.isEmpty && !model.inCalendar && model.editor == nil { focused = true }
+        }
     }
 
     private var send: some View {
         Button(action: submit) {
             if model.busy {
                 ProgressView().tint(Color(uiColor: .systemBackground))
+                    .accessibilityLabel("Elaborazione in corso")
             } else {
                 HStack(spacing: 8) {
                     Text("Invia")
@@ -156,6 +210,72 @@ struct WriteScreen: View {
             } else if model.access == .notDetermined {
                 AccessPanel(model: model)
             }
+        }
+    }
+}
+
+// Keep multiline wrapping, but handle the Return key before a newline enters the draft.
+private struct PromptField: UIViewRepresentable {
+    @Binding var text: String
+    @Binding var focused: Bool
+    let submit: () -> Void
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let view = UITextView()
+        view.delegate = context.coordinator
+        view.backgroundColor = .clear
+        view.font = .preferredFont(forTextStyle: .title3)
+        view.adjustsFontForContentSizeCategory = true
+        view.textContainer.lineFragmentPadding = 0
+        view.textContainerInset = .zero
+        view.returnKeyType = .send
+        view.accessibilityLabel = "Scrivi un impegno"
+        view.accessibilityIdentifier = "prompt"
+        return view
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UITextView, context: Context) -> CGSize? {
+        guard let width = proposal.width, let line = uiView.font?.lineHeight else { return nil }
+        let height = uiView.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+        return CGSize(width: width, height: ceil(min(line * 6, max(line * 3, height))))
+    }
+
+    func updateUIView(_ view: UITextView, context: Context) {
+        context.coordinator.field = self
+        if view.text != text { view.text = text }
+        if view.isEditable != context.environment.isEnabled {
+            view.isEditable = context.environment.isEnabled
+        }
+        if focused && view.isEditable && !view.isFirstResponder {
+            view.becomeFirstResponder()
+        } else if !focused && view.isFirstResponder {
+            view.resignFirstResponder()
+        }
+    }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        var field: PromptField
+        init(_ field: PromptField) { self.field = field }
+
+        func textViewDidBeginEditing(_ textView: UITextView) {
+            if !field.focused { field.focused = true }
+        }
+
+        func textViewDidEndEditing(_ textView: UITextView) {
+            if field.focused { field.focused = false }
+        }
+
+        func textViewDidChange(_ textView: UITextView) {
+            field.text = textView.text
+        }
+
+        func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange,
+                      replacementText text: String) -> Bool {
+            guard text == "\n" || text == "\r", textView.markedTextRange == nil else { return true }
+            field.submit()
+            return false
         }
     }
 }

@@ -1,0 +1,6 @@
+// Exclude the framework from both linking and embedding until it is installed.
+EXCLUDED_SOURCE_FILE_NAMES = llama.framework
+LLAMA_SLICE[sdk=iphoneos*] = ios-arm64
+LLAMA_SLICE[sdk=iphonesimulator*] = ios-arm64_x86_64-simulator
+#include? "Vendor/LocalAI.xcconfig"
+#include? "Signing.local.xcconfig"

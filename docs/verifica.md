@@ -2,9 +2,9 @@
 
 Le soglie sono obiettivi iniziali. Non sono ancora disponibili misure su un iPhone fisico.
 
-## Stato della versione 0.1.0
+## Stato delle verifiche
 
-Per ripetere le verifiche automatiche sul Mac, esegui `swift test` nella radice del progetto. I 14 test usano un archivio in memoria e un orologio di prova con fuso Europe/Rome. Coprono la conservazione della bozza, l’annullamento, la selezione del giorno, il doppio invio, le modifiche, la richiesta di conferma della cancellazione, i conflitti, l’accesso revocato, i riferimenti scaduti e l’ora legale. Il test di riapertura ricrea il servizio sullo stesso archivio di prova.
+Per ripetere le verifiche automatiche sul Mac, esegui `swift test` nella radice del progetto. I 25 test usano un archivio in memoria e un orologio di prova con fuso Europe/Rome. Coprono bozze, selezione del giorno, doppio invio, modifiche, conferme, conflitti, accesso revocato, riferimenti scaduti e ora legale. I test con un classificatore simulato controllano anche l’astensione del modello, un errore di caricamento e una risposta tardiva dopo il ritorno dal calendario. Il [confronto delle anteprime](prove-interprete/README.md) usa i pesi reali sul Mac.
 
 Per provare le viste usa lo schema **Agenda Demo** da Xcode. Con lo schema **Agenda**, su un calendario di test, verifica separatamente il consenso di iOS, la sincronizzazione con Calendario Apple, il riferimento dopo la chiusura del processo e la modifica esterna. Non concedere permessi al simulatore per le sole prove in memoria.
 
@@ -24,8 +24,11 @@ Le prove seguenti richiedono anche l’interprete locale.
 
 | Prova | Passi | Esito atteso |
 | --- | --- | --- |
-| Dal testo alla scheda | Inviare “Domani palestra dalle 18 alle 19”, aprire la ricevuta e cambiare titolo | Titolo aggiornato anche nel calendario |
-| Dalla scheda al testo | Creare un evento manuale di 45 minuti, poi inviare “Sposta l’ultimo evento a domani alle 15” | Stesso evento domani dalle 15 alle 15:45 |
+| Tastiera del Mac | In demo con Salva all’invio attivo, scrivere “Ricordami di chiamare Luca domani alle 9” e premere Invio | Una ricevuta di tipo Promemoria, nessuna scheda e nessun ritorno a capo |
+| Dal testo alla scheda | Disattivare Salva all’invio. Inviare “Domani palestra dalle 18 alle 19”, cambiare titolo e salvare | Un solo evento col titolo aggiornato |
+| Dalla scheda al testo | Creare un evento manuale di 45 minuti, poi inviare “Sposta l’ultimo evento a domani alle 15” e confermare | Stesso evento domani dalle 15 alle 15:45 |
+| Annullamento | Disattivare Salva all’invio. Inviare “Domani palestra alle 18” e annullare nella scheda | Testo intatto e nessun nuovo evento |
+| IA locale | Creare “Lezione” e inviare “Mi sposti la lezione a sabato alle 12” con IA locale e con Solo regole | Confrontare le proposte prima di confermare. Nessun duplicato |
 | Caso non riconosciuto | Inviare “Un giorno andiamo al mare” | Nessuna scrittura, possibilità di completare a mano |
 
 ## 2. Primo incremento nativo
@@ -37,7 +40,7 @@ Le prove seguenti richiedono anche l’interprete locale.
 
 ## 3. Scelta del modello locale
 
-Il [confronto di riferimento con 200 frasi italiane](prove-interprete/README.md) è stato eseguito sulla versione a regole `485ed49`. In 21 dei 98 casi di valutazione che richiedevano di attendere, l’app ha scritto un evento. Usare **Agenda Demo** per riprodurre questi errori prima di provare il salvataggio automatico con dati personali.
+Nel riferimento storico a regole `485ed49`, l’app scriveva in 21 dei 98 casi di valutazione che richiedevano di attendere. Con la conferma obbligatoria le scritture all’invio sono zero. Nel test del 24 dicembre con Salva all’invio attivo e Qwen, 57 creazioni su 58 sono riuscite e nessuna delle altre 142 richieste ha prodotto una scrittura. Mantenere separati i conteggi delle proposte errate e delle scritture effettive.
 
 Confrontare prima una versione a sole regole, poi candidati leggeri come Qwen3 0.6B e LFM2.5 1.2B Instruct. Annotare versione, licenza, quantizzazione, dimensione del contesto, runtime e configurazione. Prima di distribuire i pesi verificare i termini di redistribuzione.
 

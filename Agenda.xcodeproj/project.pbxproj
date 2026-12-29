@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		02850089312146CEB1A2526B /* AgendaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */; };
+		0B6332FAFBE389C9200D167E /* EventKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C175D156747282086324919 /* EventKind.swift */; };
+		1401B2DFC24B7817CB881C6B /* llama.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E75A239F7E15D430C35915CD /* llama.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		1CFBB0853675C6FB7FFA0BF6 /* EventEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC5B991A43167CCA466985F /* EventEditor.swift */; };
 		44A03886DD71590B4DE7C050 /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3E2558EBA68B8E89AE310D /* CalendarScreen.swift */; };
 		5A2039B398227955044EA784 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B65476894E3A3341EC1A7456 /* Foundation.framework */; };
@@ -15,11 +17,15 @@
 		5E3A6BBDB5C77865FDA855F8 /* ItalianInterpreter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */; };
 		67BDF3EB5DA2E7CFAF0622B6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B65476894E3A3341EC1A7456 /* Foundation.framework */; };
 		70BE598E951B52ED8FD8BD95 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E3FD52161C5ABDA90771E2 /* Shared.swift */; };
+		72AF446EB79B50F2BAC2D2E9 /* QwenClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13493F62F92BDF0C579E5704 /* QwenClassifier.swift */; };
 		7B1107E52AAADFD3AA2A8528 /* AgendaService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 426D58915DA5CFA9E6EADCCB /* AgendaService.swift */; };
 		B36D9FF120C9DCF322840E97 /* WriteScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */; };
 		BCB58120914B3AB4AD18C944 /* AgendaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED6CA2BEA655549138D3AA1 /* AgendaModel.swift */; };
+		C3661ADA1292BEFD4DE431D1 /* Models in Resources */ = {isa = PBXBuildFile; fileRef = 5A20963211E0BAB58F5D5837 /* Models */; };
 		C729716A82DD9BCA1DE438DE /* AgendaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A27AC5840B997A351FD99C1 /* AgendaApp.swift */; };
+		D512BC71FBA93AB7D5627C4C /* IntentClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE2273C0137809212807E4 /* IntentClassifier.swift */; };
 		D76481EED587DEBFB3DC3552 /* Event.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0627EE4BB8623E74483D5F42 /* Event.swift */; };
+		DB134A2EF1864B52BFF037E8 /* llama.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E75A239F7E15D430C35915CD /* llama.framework */; };
 		E4D7DD478B843A3C846F828B /* EventKitStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB42E37468A393092C7BDC92 /* EventKitStore.swift */; };
 /* End PBXBuildFile section */
 
@@ -33,14 +39,32 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		58BEB800D9A1B1D2DB78CED5 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				1401B2DFC24B7817CB881C6B /* llama.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0627EE4BB8623E74483D5F42 /* Event.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
 		0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaTests.swift; sourceTree = "<group>"; };
 		0C56E2AFC7B729E949869BCA /* Agenda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Agenda.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13493F62F92BDF0C579E5704 /* QwenClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QwenClassifier.swift; sourceTree = "<group>"; };
 		1CC5B991A43167CCA466985F /* EventEditor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventEditor.swift; sourceTree = "<group>"; };
 		426D58915DA5CFA9E6EADCCB /* AgendaService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaService.swift; sourceTree = "<group>"; };
-		59E2EE79391EA56B44DD6F23 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
+		4CDE2273C0137809212807E4 /* IntentClassifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IntentClassifier.swift; sourceTree = "<group>"; };
+		59E2EE79391EA56B44DD6F23 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		5A20963211E0BAB58F5D5837 /* Models */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Models; sourceTree = "<group>"; };
 		5A27AC5840B997A351FD99C1 /* AgendaApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaApp.swift; sourceTree = "<group>"; };
+		7C175D156747282086324919 /* EventKind.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventKind.swift; sourceTree = "<group>"; };
 		9F3E2558EBA68B8E89AE310D /* CalendarScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
 		A9E3FD52161C5ABDA90771E2 /* Shared.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
 		AED6CA2BEA655549138D3AA1 /* AgendaModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AgendaModel.swift; sourceTree = "<group>"; };
@@ -48,6 +72,8 @@
 		B42BAD527C526863A4771596 /* AgendaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AgendaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		B65476894E3A3341EC1A7456 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ItalianInterpreter.swift; sourceTree = "<group>"; };
+		DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Agenda.xcconfig; sourceTree = "<group>"; };
+		E75A239F7E15D430C35915CD /* llama.framework */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = wrapper.framework; name = llama.framework; path = "Vendor/llama.xcframework/$(LLAMA_SLICE)/llama.framework"; sourceTree = "<group>"; };
 		EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WriteScreen.swift; sourceTree = "<group>"; };
 		FB42E37468A393092C7BDC92 /* EventKitStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventKitStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -58,6 +84,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5A2039B398227955044EA784 /* Foundation.framework in Frameworks */,
+				DB134A2EF1864B52BFF037E8 /* llama.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,9 +107,17 @@
 				994581E4036A6E89D3125FF7 /* Core */,
 				552F379CE14B3C9ED582426C /* Views */,
 				B2B0B496084EDFD6A88CD24F /* Assets.xcassets */,
+				2631120F878BC942FA353DA6 /* AI */,
 			);
-			name = Agenda;
 			path = Agenda;
+			sourceTree = "<group>";
+		};
+		2631120F878BC942FA353DA6 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				13493F62F92BDF0C579E5704 /* QwenClassifier.swift */,
+			);
+			path = AI;
 			sourceTree = "<group>";
 		};
 		2B25C6B051A9336908B3A40F /* AgendaTests */ = {
@@ -90,7 +125,6 @@
 			children = (
 				0A7ADF0AE9FF1922E25D44DA /* AgendaTests.swift */,
 			);
-			name = AgendaTests;
 			path = AgendaTests;
 			sourceTree = "<group>";
 		};
@@ -106,6 +140,7 @@
 			isa = PBXGroup;
 			children = (
 				2BD7B73958183F914B130CB4 /* iOS */,
+				E75A239F7E15D430C35915CD /* llama.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -118,7 +153,6 @@
 				A9E3FD52161C5ABDA90771E2 /* Shared.swift */,
 				EEC142FB2561ABEBFFBCF1D1 /* WriteScreen.swift */,
 			);
-			name = Views;
 			path = Views;
 			sourceTree = "<group>";
 		};
@@ -130,6 +164,8 @@
 				155C9F64B9A93902C678D0A8 /* Agenda */,
 				2B25C6B051A9336908B3A40F /* AgendaTests */,
 				59E2EE79391EA56B44DD6F23 /* README.md */,
+				DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */,
+				5A20963211E0BAB58F5D5837 /* Models */,
 			);
 			sourceTree = "<group>";
 		};
@@ -140,8 +176,9 @@
 				426D58915DA5CFA9E6EADCCB /* AgendaService.swift */,
 				0627EE4BB8623E74483D5F42 /* Event.swift */,
 				C932DD21B1A0FEEF01D2C7AA /* ItalianInterpreter.swift */,
+				4CDE2273C0137809212807E4 /* IntentClassifier.swift */,
+				7C175D156747282086324919 /* EventKind.swift */,
 			);
-			name = Core;
 			path = Core;
 			sourceTree = "<group>";
 		};
@@ -182,6 +219,7 @@
 				F8D38F72A9EDB9B4C2ABA3CB /* Sources */,
 				E7C296F3859FAD500286ED91 /* Frameworks */,
 				8D43B4EB53CB102F7C3C748B /* Resources */,
+				58BEB800D9A1B1D2DB78CED5 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -203,10 +241,13 @@
 				TargetAttributes = {
 					B423A267396C2FE13289E65D = {
 						CreatedOnToolsVersion = 27.3;
+						ProvisioningStyle = Automatic;
 						TestTargetID = C9FD20B545B42941BDC0827F;
 					};
 					C9FD20B545B42941BDC0827F = {
 						CreatedOnToolsVersion = 27.3;
+						DevelopmentTeam = UXVD9423RK;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -219,8 +260,6 @@
 				Base,
 			);
 			mainGroup = 81F4CF4655E7939CDEBC7D96;
-			minimizedProjectReferenceProxies = 0;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = F15396BE0E0562D909F00B02 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -237,6 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5B55EA0EBBF883E70B751A38 /* Assets.xcassets in Resources */,
+				C3661ADA1292BEFD4DE431D1 /* Models in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -272,6 +312,9 @@
 				1CFBB0853675C6FB7FFA0BF6 /* EventEditor.swift in Sources */,
 				70BE598E951B52ED8FD8BD95 /* Shared.swift in Sources */,
 				B36D9FF120C9DCF322840E97 /* WriteScreen.swift in Sources */,
+				D512BC71FBA93AB7D5627C4C /* IntentClassifier.swift in Sources */,
+				72AF446EB79B50F2BAC2D2E9 /* QwenClassifier.swift in Sources */,
+				0B6332FAFBE389C9200D167E /* EventKind.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -289,6 +332,7 @@
 /* Begin XCBuildConfiguration section */
 		124B762E423BE9DC4BC9F38A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -377,6 +421,7 @@
 		};
 		67C78991F731C273B91D4896 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -400,6 +445,7 @@
 		};
 		967799BAB47CF6F4FF354FAF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -427,6 +473,7 @@
 		};
 		AD39688A3121B48E2C232DBC /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DA10381A8469FD6E7B1A060B /* Agenda.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -503,9 +550,8 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
